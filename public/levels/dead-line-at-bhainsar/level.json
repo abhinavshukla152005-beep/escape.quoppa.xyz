@@ -3450,23 +3450,7 @@
           "visibleWhen": [],
           "rules": [
             {
-              "id": "r-accuse-after-proof",
-              "when": [
-                {
-                  "type": "flagEquals",
-                  "flag": "proof_complete",
-                  "value": true
-                }
-              ],
-              "then": [
-                {
-                  "type": "openPuzzle",
-                  "puzzleId": "p-accuse"
-                }
-              ]
-            },
-            {
-              "id": "r-log-before-proof",
+              "id": "r-open-log",
               "when": [],
               "then": [
                 {
@@ -3620,6 +3604,59 @@
                   "type": "showDialogue",
                   "speaker": "You",
                   "text": "The wire window faces the water tower. From here a man at the lever could see the shutter lamp, but could not see the platform bell. Tej could follow the order without hearing who rang it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-name-it",
+          "label": "Lay out what happened",
+          "cursor": "talk",
+          "visibleWhen": [],
+          "polygon": [
+            {
+              "x": 32,
+              "y": 62
+            },
+            {
+              "x": 50,
+              "y": 62
+            },
+            {
+              "x": 50,
+              "y": 80
+            },
+            {
+              "x": 32,
+              "y": 80
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-name-it-when-proved",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "proof_complete",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-accuse"
+                }
+              ]
+            },
+            {
+              "id": "r-name-it-not-yet",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Your own notes",
+                  "text": "You can say what you think happened. You cannot yet say what proves it. Three things are still missing."
                 }
               ]
             }
