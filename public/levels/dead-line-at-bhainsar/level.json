@@ -111,6 +111,10 @@
         {
           "type": "startChapter",
           "chapterId": "ch-2"
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-bell-order"
         }
       ]
     },
@@ -281,7 +285,7 @@
       "id": "p-bell",
       "type": "tones",
       "title": "Ring the platform bell",
-      "prompt": "Ring the three bells in the order the signalman says he heard them: the low bell, then the high bell, then the low bell again.",
+      "prompt": "The dispatch book records three strokes on the platform bell. Reproduce that order.",
       "pillars": [
         {
           "id": "bell-low",
@@ -612,15 +616,6 @@
         {
           "type": "addClue",
           "clueId": "c-mirror"
-        },
-        {
-          "type": "setFlag",
-          "flag": "proof_complete",
-          "value": true
-        },
-        {
-          "type": "addClue",
-          "clueId": "c-proof"
         }
       ]
     },
@@ -703,6 +698,11 @@
         }
       ],
       "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "win_done",
+          "value": true
+        },
         {
           "type": "winGame"
         }
@@ -1007,7 +1007,7 @@
       "id": "p-lamp",
       "type": "tones",
       "title": "Work the lamp shutters",
-      "prompt": "The keeper signalled with the shutters. Play the three-flash pattern that halts a train: long, short, long.",
+      "prompt": "The district code book records a three-flash halt signal. Reproduce the tower keeper’s order.",
       "pillars": [
         {
           "id": "lm-long1",
@@ -1147,6 +1147,10 @@
         {
           "type": "addClue",
           "clueId": "c-code"
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-lamp-order"
         }
       ]
     },
@@ -2738,7 +2742,19 @@
           "name": "Desk and drawer",
           "depth": "midground",
           "src": "assets/images/sm-mid.svg",
-          "parallax": 10
+          "parallax": 10,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/sm-mid-drawer-open.svg"
+            }
+          ]
         },
         {
           "id": "sm-l-fg",
@@ -3088,7 +3104,19 @@
           "name": "Tank and legs",
           "depth": "midground",
           "src": "assets/images/tower-mid.svg",
-          "parallax": 10
+          "parallax": 10,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_tank",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/tower-mid-tank-full.svg"
+            }
+          ]
         },
         {
           "id": "tower-l-fg",
@@ -3634,15 +3662,44 @@
           ],
           "rules": [
             {
-              "id": "r-name-it-when-proved",
+              "id": "r-name-it-with-five-chapters",
               "when": [
                 {
                   "type": "flagEquals",
-                  "flag": "proof_complete",
+                  "flag": "f_dispatch",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_tape",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-sundari-note",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-night-sequence",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-rukmini-copies",
                   "value": true
                 }
               ],
               "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "proof_complete",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "c-proof"
+                },
                 {
                   "type": "openPuzzle",
                   "puzzleId": "p-accuse"
@@ -3656,7 +3713,7 @@
                 {
                   "type": "showDialogue",
                   "speaker": "Your own notes",
-                  "text": "You can say what you think happened. You cannot yet say what proves it. Three things are still missing."
+                  "text": "The accusation needs one finding from each chapter: the dead wire, the telegram, the hidden witness, the four-minute sequence, and the private receipts. Finish those records before naming anyone."
                 }
               ]
             }
@@ -4285,7 +4342,19 @@
           "name": "The stationmaster safe",
           "depth": "background",
           "src": "assets/images/cu-safe.svg",
-          "parallax": 4
+          "parallax": 4,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_safe",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cu-safe-open.svg"
+            }
+          ]
         }
       ],
       "hotspots": [
@@ -4679,7 +4748,19 @@
           "name": "The tower lamp",
           "depth": "background",
           "src": "assets/images/cu-lamp.svg",
-          "parallax": 4
+          "parallax": 4,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_lamp",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cu-lamp-lit.svg"
+            }
+          ]
         }
       ],
       "hotspots": [
@@ -5288,19 +5369,6 @@
       "explicitSolutionText": "Turn the first mirror and the second mirror. Leave the third as it is."
     },
     {
-      "id": "h-accuse",
-      "requiredFlagNotSet": "win_done",
-      "when": [
-        {
-          "type": "flagEquals",
-          "flag": "proof_complete",
-          "value": true
-        }
-      ],
-      "nudgeText": "You have every piece. Who gave the order, what was done, and what was being carried off?",
-      "explicitSolutionText": "Rukmini Baig ordered it; the signal was set to halt; the motive was grain carried off the books."
-    },
-    {
       "id": "h-bench",
       "requiredFlagNotSet": "f_bench",
       "nudgeText": "Look under the bench, where a man would drop things in a hurry.",
@@ -5389,6 +5457,19 @@
       "requiredFlagNotSet": "f-ansel-record",
       "nudgeText": "The bottle labels tell you what was used. The folded medical note tells you why Ansel carried those things.",
       "explicitSolutionText": "Read all three pages of Dr Ansel's case note. He treated Devraj's hand and came to witness a report about the altered grain returns; he did not see who locked the tank house."
+    },
+    {
+      "id": "h-accuse",
+      "requiredFlagNotSet": "win_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "proof_complete",
+          "value": true
+        }
+      ],
+      "nudgeText": "You have every piece. Who gave the order, what was done, and what was being carried off?",
+      "explicitSolutionText": "Rukmini Baig ordered it; the signal was set to halt; the motive was grain carried off the books."
     }
   ],
   "journal": {
@@ -5496,6 +5577,17 @@
         "id": "c-key",
         "title": "A brass key on the platform",
         "text": "A brass key, worn bright at the bow. It fits the goods shed, and Devraj never carried one."
+      },
+      {
+        "id": "c-bell-order",
+        "title": "Devraj’s bell notation",
+        "text": "Beside the unfinished dispatch, Devraj marked the platform bell in three strokes: low, high, low. The marks are a record of the signal, not a tune.",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-lamp-order",
+        "title": "The halt code in the district book",
+        "text": "The district code book gives the tower halt as two long shutter flashes with a short flash between them: long, short, long. It had to be sent before the train reached the home signal."
       },
       {
         "id": "c-bell",
