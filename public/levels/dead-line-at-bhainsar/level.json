@@ -3447,13 +3447,7 @@
               "y": 80
             }
           ],
-          "visibleWhen": [
-            {
-              "type": "flagEquals",
-              "flag": "proof_complete",
-              "value": true
-            }
-          ],
+          "visibleWhen": [],
           "rules": [
             {
               "id": "r-accuse-after-proof",
