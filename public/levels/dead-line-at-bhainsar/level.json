@@ -1740,11 +1740,11 @@
             },
             {
               "x": 55,
-              "y": 61
+              "y": 57
             },
             {
               "x": 46,
-              "y": 61
+              "y": 57
             }
           ],
           "rules": [
@@ -2009,20 +2009,20 @@
           "cursor": "navigate",
           "polygon": [
             {
-              "x": 11.0,
-              "y": 33.0
+              "x": 8,
+              "y": 33
             },
             {
-              "x": 29.0,
-              "y": 33.0
+              "x": 19,
+              "y": 33
             },
             {
-              "x": 29.0,
-              "y": 47.0
+              "x": 19,
+              "y": 47
             },
             {
-              "x": 11.0,
-              "y": 47.0
+              "x": 8,
+              "y": 47
             }
           ],
           "rules": [
@@ -2044,20 +2044,20 @@
           "cursor": "talk",
           "polygon": [
             {
-              "x": 22.0,
-              "y": 23.0
+              "x": 22,
+              "y": 23
             },
             {
-              "x": 38.0,
-              "y": 23.0
+              "x": 38,
+              "y": 23
             },
             {
-              "x": 38.0,
-              "y": 37.0
+              "x": 38,
+              "y": 32
             },
             {
-              "x": 22.0,
-              "y": 37.0
+              "x": 22,
+              "y": 32
             }
           ],
           "rules": [
@@ -2088,16 +2088,16 @@
               "y": 22
             },
             {
-              "x": 35,
+              "x": 19,
               "y": 22
             },
             {
-              "x": 35,
-              "y": 37
+              "x": 19,
+              "y": 32
             },
             {
               "x": 8,
-              "y": 37
+              "y": 32
             }
           ],
           "rules": [
@@ -2432,40 +2432,36 @@
           ]
         },
         {
-          "id": "hs-ticket-rack",
-          "label": "The ticket rack",
+          "id": "hs-bench-leg",
+          "label": "The left bench leg",
           "cursor": "inspect",
           "polygon": [
             {
-              "x": 82,
-              "y": 28
+              "x": 8,
+              "y": 62
             },
             {
-              "x": 94,
-              "y": 28
+              "x": 16,
+              "y": 62
             },
             {
-              "x": 94,
-              "y": 44
+              "x": 16,
+              "y": 78
             },
             {
-              "x": 82,
-              "y": 44
+              "x": 8,
+              "y": 78
             }
           ],
           "rules": [
             {
-              "id": "r-hs-ticket-rack",
+              "id": "r-hs-bench-leg",
               "when": [],
               "then": [
                 {
-                  "type": "addClue",
-                  "clueId": "c-ansel-ticket"
-                },
-                {
                   "type": "showDialogue",
                   "speaker": "You",
-                  "text": "The rack holds tickets for the up mail and the last passenger train. There is no ticket for the down mail because this halt is not a stop. One punched corner has been turned to the wall. The date is tonight, and the ink has not dried evenly."
+                  "text": "The left leg has been replaced with a piece of rough pine. Its nail heads are bright and its feet are sunk deeper than the right side. Someone has wedged paper under it to stop the bench rocking; the paper is gone, but the crease remains."
                 }
               ]
             }
@@ -2683,11 +2679,11 @@
               "y": 47
             },
             {
-              "x": 15,
+              "x": 9,
               "y": 47
             },
             {
-              "x": 15,
+              "x": 9,
               "y": 66
             },
             {
@@ -2957,20 +2953,20 @@
           "cursor": "inspect",
           "polygon": [
             {
-              "x": 43,
+              "x": 49,
               "y": 50
             },
             {
-              "x": 51,
+              "x": 57,
               "y": 50
             },
             {
-              "x": 51,
-              "y": 61
+              "x": 57,
+              "y": 60
             },
             {
-              "x": 43,
-              "y": 61
+              "x": 49,
+              "y": 60
             }
           ],
           "rules": [
@@ -2998,19 +2994,19 @@
           "polygon": [
             {
               "x": 80,
-              "y": 59
+              "y": 72
             },
             {
               "x": 94,
-              "y": 59
+              "y": 72
             },
             {
               "x": 94,
-              "y": 79
+              "y": 88
             },
             {
               "x": 80,
-              "y": 79
+              "y": 88
             }
           ],
           "rules": [
@@ -3460,42 +3456,23 @@
           ],
           "rules": [
             {
-              "id": "r4848169104",
-              "when": [],
+              "id": "r-accuse-after-proof",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "proof_complete",
+                  "value": true
+                }
+              ],
               "then": [
                 {
                   "type": "openPuzzle",
                   "puzzleId": "p-accuse"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "id": "hs-to-log",
-          "label": "The signal log",
-          "cursor": "navigate",
-          "polygon": [
-            {
-              "x": 11.0,
-              "y": 72.0
             },
             {
-              "x": 29.0,
-              "y": 72.0
-            },
-            {
-              "x": 29.0,
-              "y": 84.0
-            },
-            {
-              "x": 11.0,
-              "y": 84.0
-            }
-          ],
-          "rules": [
-            {
-              "id": "hs-to-log-r",
+              "id": "r-log-before-proof",
               "when": [],
               "then": [
                 {
@@ -3613,6 +3590,42 @@
                   "type": "showDialogue",
                   "speaker": "You",
                   "text": "The line test gives a click, then silence. A chalk mark on the casing says 2:14. The instrument was alive when Devraj began his dispatch, and dead before the district could answer. The break lies beyond the cabin."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-cabin-window",
+          "label": "The cabin window",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 80,
+              "y": 15
+            },
+            {
+              "x": 93,
+              "y": 15
+            },
+            {
+              "x": 93,
+              "y": 33
+            },
+            {
+              "x": 80,
+              "y": 33
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-cabin-window",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The wire window faces the water tower. From here a man at the lever could see the shutter lamp, but could not see the platform bell. Tej could follow the order without hearing who rang it."
                 }
               ]
             }
@@ -3798,20 +3811,20 @@
           "cursor": "inspect",
           "polygon": [
             {
-              "x": 4.0,
-              "y": 30.0
+              "x": 58,
+              "y": 51
             },
             {
-              "x": 96.0,
-              "y": 30.0
+              "x": 76,
+              "y": 51
             },
             {
-              "x": 96.0,
-              "y": 90.0
+              "x": 76,
+              "y": 67
             },
             {
-              "x": 4.0,
-              "y": 90.0
+              "x": 58,
+              "y": 67
             }
           ],
           "rules": [
