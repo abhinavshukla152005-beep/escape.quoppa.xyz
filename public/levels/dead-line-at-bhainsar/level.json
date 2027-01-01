@@ -3616,20 +3616,20 @@
           "visibleWhen": [],
           "polygon": [
             {
-              "x": 32,
+              "x": 55,
               "y": 62
             },
             {
-              "x": 50,
+              "x": 68,
               "y": 62
             },
             {
-              "x": 50,
-              "y": 80
+              "x": 68,
+              "y": 78
             },
             {
-              "x": 32,
-              "y": 80
+              "x": 55,
+              "y": 78
             }
           ],
           "rules": [
@@ -3800,13 +3800,60 @@
           ],
           "rules": [
             {
-              "id": "r-hs-bench-button",
+              "id": "hs-bench-button-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-devraj-message",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The button has a crescent of blue thread still caught in its eye. It is the size used on Devraj's railway coat. The edge is bent outward, as if it caught on a nail or was pulled hard while he was being held."
+                }
+              ]
+            },
+            {
+              "id": "hs-bench-button-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bench",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-devraj-message",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The button has a crescent of blue thread still caught in its eye. It is the size used on Devraj's railway coat. The edge is bent outward, as if it caught on a nail or was pulled hard while he was being held."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-devraj-message"
+                }
+              ]
+            },
+            {
+              "id": "hs-bench-button-first",
               "when": [],
               "then": [
                 {
                   "type": "showDialogue",
                   "speaker": "You",
                   "text": "The button has a crescent of blue thread still caught in its eye. It is the size used on Devraj's railway coat. The edge is bent outward, as if it caught on a nail or was pulled hard while he was being held."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-lostproperty"
                 }
               ]
             }
@@ -3950,7 +3997,58 @@
           ],
           "rules": [
             {
-              "id": "r-hs-stall-sugar",
+              "id": "hs-stall-sugar-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-sundari-note",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-sundari-sugar"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "There is no sugar in this cup, and no lipstick on its rim. A tea ring lies over a faint print of a folded page. Somebody put the note down before the tea cooled, then left without finishing the drink."
+                }
+              ]
+            },
+            {
+              "id": "hs-stall-sugar-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_stall",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-sundari-note",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-sundari-sugar"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "There is no sugar in this cup, and no lipstick on its rim. A tea ring lies over a faint print of a folded page. Somebody put the note down before the tea cooled, then left without finishing the drink."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-sundari-note"
+                }
+              ]
+            },
+            {
+              "id": "hs-stall-sugar-first",
               "when": [],
               "then": [
                 {
@@ -3961,6 +4059,10 @@
                   "type": "showDialogue",
                   "speaker": "You",
                   "text": "There is no sugar in this cup, and no lipstick on its rim. A tea ring lies over a faint print of a folded page. Somebody put the note down before the tea cooled, then left without finishing the drink."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-stall"
                 }
               ]
             }
@@ -4104,13 +4206,60 @@
           ],
           "rules": [
             {
-              "id": "r-hs-timetable-corner",
+              "id": "hs-timetable-corner-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-night-sequence",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "Two empty pinholes are brighter than the wood around them. The old timetable was removed before the new one went up, and the holes do not line up. Somebody wanted the change to look like routine maintenance."
+                }
+              ]
+            },
+            {
+              "id": "hs-timetable-corner-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_timetable",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-night-sequence",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "Two empty pinholes are brighter than the wood around them. The old timetable was removed before the new one went up, and the holes do not line up. Somebody wanted the change to look like routine maintenance."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-night-sequence"
+                }
+              ]
+            },
+            {
+              "id": "hs-timetable-corner-first",
               "when": [],
               "then": [
                 {
                   "type": "showDialogue",
                   "speaker": "You",
                   "text": "Two empty pinholes are brighter than the wood around them. The old timetable was removed before the new one went up, and the holes do not line up. Somebody wanted the change to look like routine maintenance."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-timetable"
                 }
               ]
             }
@@ -4254,13 +4403,60 @@
           ],
           "rules": [
             {
-              "id": "r-hs-safe-hinge",
+              "id": "hs-safe-hinge-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-rukmini-copies",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The lower hinge carries a black smear and a single grain husk. The safe was opened in a hurry, but the inside was wiped clean after the papers were removed. Whoever came back for the ledger page did not want fingerprints on it."
+                }
+              ]
+            },
+            {
+              "id": "hs-safe-hinge-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_safe",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-rukmini-copies",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The lower hinge carries a black smear and a single grain husk. The safe was opened in a hurry, but the inside was wiped clean after the papers were removed. Whoever came back for the ledger page did not want fingerprints on it."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-rukmini-copies"
+                }
+              ]
+            },
+            {
+              "id": "hs-safe-hinge-first",
               "when": [],
               "then": [
                 {
                   "type": "showDialogue",
                   "speaker": "You",
                   "text": "The lower hinge carries a black smear and a single grain husk. The safe was opened in a hurry, but the inside was wiped clean after the papers were removed. Whoever came back for the ledger page did not want fingerprints on it."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-safe"
                 }
               ]
             }
@@ -4404,13 +4600,60 @@
           ],
           "rules": [
             {
-              "id": "r-hs-log-carbon",
+              "id": "hs-log-carbon-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-tej-carbon",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A blue edge shows beneath the page where the log was rubbed thin. The top sheet has been scraped; the copy below still holds the pressure of the original pen strokes. The blank line is not blank on the second sheet."
+                }
+              ]
+            },
+            {
+              "id": "hs-log-carbon-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_log",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-tej-carbon",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A blue edge shows beneath the page where the log was rubbed thin. The top sheet has been scraped; the copy below still holds the pressure of the original pen strokes. The blank line is not blank on the second sheet."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-tej-carbon"
+                }
+              ]
+            },
+            {
+              "id": "hs-log-carbon-first",
               "when": [],
               "then": [
                 {
                   "type": "showDialogue",
                   "speaker": "You",
                   "text": "A blue edge shows beneath the page where the log was rubbed thin. The top sheet has been scraped; the copy below still holds the pressure of the original pen strokes. The blank line is not blank on the second sheet."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-log"
                 }
               ]
             }
@@ -4516,13 +4759,34 @@
           ],
           "rules": [
             {
-              "id": "r-hs-lamp-shutter",
+              "id": "hs-lamp-shutter-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_lamp",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The screw is polished at one side and dark with oil at the other. The shutter was moved in three deliberate strokes. The lamp keeper did not improvise a signal; the pattern was set before the train came into view."
+                }
+              ]
+            },
+            {
+              "id": "hs-lamp-shutter-open",
               "when": [],
               "then": [
                 {
                   "type": "showDialogue",
                   "speaker": "You",
                   "text": "The screw is polished at one side and dark with oil at the other. The shutter was moved in three deliberate strokes. The lamp keeper did not improvise a signal; the pattern was set before the train came into view."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-lamp"
                 }
               ]
             }
@@ -4666,7 +4930,58 @@
           ],
           "rules": [
             {
-              "id": "r-hs-bag-ticket",
+              "id": "hs-bag-ticket-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-ansel-record",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-ansel-ticket"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A tonga receipt, not a railway ticket: paid from the lower road at 1:32, arriving at the halt before two. The doctor came up the hill after the last passenger train and did not board the down mail."
+                }
+              ]
+            },
+            {
+              "id": "hs-bag-ticket-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bag",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-ansel-record",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-ansel-ticket"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A tonga receipt, not a railway ticket: paid from the lower road at 1:32, arriving at the halt before two. The doctor came up the hill after the last passenger train and did not board the down mail."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-ansel-record"
+                }
+              ]
+            },
+            {
+              "id": "hs-bag-ticket-first",
               "when": [],
               "then": [
                 {
@@ -4677,6 +4992,10 @@
                   "type": "showDialogue",
                   "speaker": "You",
                   "text": "A tonga receipt, not a railway ticket: paid from the lower road at 1:32, arriving at the halt before two. The doctor came up the hill after the last passenger train and did not board the down mail."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-bag"
                 }
               ]
             }
@@ -4706,13 +5025,60 @@
           ],
           "rules": [
             {
-              "id": "r-hs-bag-pocket",
+              "id": "hs-bag-pocket-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-ansel-record",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A clean rectangle remains where a small notebook was kept. The stitches have been opened and sewn again with ordinary white thread. The missing paper was removed by the owner, not taken by someone searching the bag."
+                }
+              ]
+            },
+            {
+              "id": "hs-bag-pocket-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bag",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-ansel-record",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A clean rectangle remains where a small notebook was kept. The stitches have been opened and sewn again with ordinary white thread. The missing paper was removed by the owner, not taken by someone searching the bag."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-ansel-record"
+                }
+              ]
+            },
+            {
+              "id": "hs-bag-pocket-first",
               "when": [],
               "then": [
                 {
                   "type": "showDialogue",
                   "speaker": "You",
                   "text": "A clean rectangle remains where a small notebook was kept. The stitches have been opened and sewn again with ordinary white thread. The missing paper was removed by the owner, not taken by someone searching the bag."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-bag"
                 }
               ]
             }
@@ -4818,13 +5184,34 @@
           ],
           "rules": [
             {
-              "id": "r-hs-code-margin",
+              "id": "hs-code-margin-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The margin has a note in pencil: “41 first, then the dates.” The pencil is sharpened with a knife and the point has left a small nick in the page. This was a working book, not a reference left untouched on a shelf."
+                }
+              ]
+            },
+            {
+              "id": "hs-code-margin-open",
               "when": [],
               "then": [
                 {
                   "type": "showDialogue",
                   "speaker": "You",
                   "text": "The margin has a note in pencil: “41 first, then the dates.” The pencil is sharpened with a knife and the point has left a small nick in the page. This was a working book, not a reference left untouched on a shelf."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-codebook"
                 }
               ]
             }
