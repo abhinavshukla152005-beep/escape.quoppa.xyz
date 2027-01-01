@@ -1,0 +1,3799 @@
+{
+  "schemaVersion": 1,
+  "id": "dead-line-at-bhainsar",
+  "title": "The Dead Line at Bhainsar",
+  "subtitle": "A night telegraphist vanished. The wire died mid-word at 2:14.",
+  "description": "A hill railway halt in 1961. The night telegraphist is gone, the office lamp is still burning, and the last line in the dispatch book is half written. Six people were on this platform at two in the morning and the manifest names five. Work the station room by room, fill the journal, and end by naming who gave the order, how it was done, and why.",
+  "author": "Abhinav Shukla",
+  "difficulty": "hard",
+  "estimatedMinutes": 85,
+  "cover": "assets/images/cover.svg",
+  "startView": "office",
+  "intro": "You are the relief telegraphist, and you have come up the hill to a station that is pretending nothing happened. The down mail is held below, the district office is waiting for a line that has gone dead, and the man who should be in that chair is not in it.",
+  "contentNote": "A disappearance at a hill railway station at night. Nothing graphic. A man is feared dead, and one character is shut in a cold water tank and survives. No flashing lights.",
+  "audio": {
+    "ambience": []
+  },
+  "flags": {
+    "f_ch1": false,
+    "f_dispatch": false,
+    "f_tape": false,
+    "f_key": false,
+    "f_bell": false,
+    "f_clock": false,
+    "f_book": false,
+    "f_cash": false,
+    "f_desk": false,
+    "f_tank": false,
+    "f_mirror": false,
+    "proof_complete": false,
+    "win_done": false,
+    "f_bench": false,
+    "f_stall": false,
+    "f_timetable": false,
+    "f_safe": false,
+    "f_log": false,
+    "f_lamp": false,
+    "f_bag": false,
+    "f_code": false
+  },
+  "items": [
+    {
+      "id": "brass-key",
+      "name": "Brass key",
+      "icon": "assets/images/clutter-platform.svg",
+      "description": "Worn bright at the bow. Fits the goods shed.",
+      "lore": "Devraj never carried a shed key. Somebody lent him this one, or left it where he would find it."
+    },
+    {
+      "id": "ledger-page",
+      "name": "Ledger page",
+      "icon": "assets/images/sm-mid.svg",
+      "description": "A page torn from the stationmaster ledger.",
+      "lore": "Eleven columns of grain, none of them paid for."
+    },
+    {
+      "id": "manifest",
+      "name": "Night manifest",
+      "icon": "assets/images/waiting-mid.svg",
+      "description": "Five names for a night that had six.",
+      "lore": "The sixth line is blank, but the ink has been pressed hard enough to read through."
+    },
+    {
+      "id": "evidence",
+      "name": "The two papers together",
+      "icon": "assets/images/sm-bg.svg",
+      "description": "The ledger page laid over the night manifest.",
+      "lore": "The dates line up. On every night the ledger shows grain, the manifest shows a stop it should not."
+    }
+  ],
+  "combinations": [
+    {
+      "id": "combo-papers",
+      "ingredients": [
+        "ledger-page",
+        "manifest"
+      ],
+      "result": "evidence",
+      "text": "You lay the ledger page over the manifest. The same eleven nights. The same unofficial stop."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "p-dispatch",
+      "type": "note",
+      "title": "The dispatch book",
+      "style": "typewriter",
+      "pages": [
+        {
+          "heading": "Bhainsar dispatch book",
+          "body": "Entry after entry in a careful hand, one line to each train. The last line is not finished."
+        },
+        {
+          "heading": "2:14 a.m.",
+          "body": "\"Down mail halted at home signal without order. Have asked Rukmini why. If this reaches the district office before the down mail leaves Bhainsar, look at the"
+        },
+        {
+          "heading": "(the page ends)",
+          "body": "The last word is half written. The nib has torn the paper."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_dispatch",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-wire"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch-2"
+        }
+      ]
+    },
+    {
+      "id": "p-tape",
+      "type": "place",
+      "title": "Reassemble the torn tape",
+      "prompt": "Lay the four torn strips on the desk so the message reads true.",
+      "notes": [
+        "The strips were torn left to right, so the message runs the way you read."
+      ],
+      "wrongText": "The words will not sit together like that.",
+      "pieces": [
+        {
+          "id": "tape-a",
+          "label": "DOWN MAIL"
+        },
+        {
+          "id": "tape-b",
+          "label": "STOPPED WITHOUT"
+        },
+        {
+          "id": "tape-c",
+          "label": "ORDER - RUKMINI -"
+        },
+        {
+          "id": "tape-d",
+          "label": "AND THE WIRE DIED"
+        }
+      ],
+      "places": [
+        {
+          "id": "slot-1",
+          "label": "first",
+          "x": 20,
+          "y": 40,
+          "answer": "tape-a"
+        },
+        {
+          "id": "slot-2",
+          "label": "second",
+          "x": 40,
+          "y": 40,
+          "answer": "tape-b"
+        },
+        {
+          "id": "slot-3",
+          "label": "third",
+          "x": 60,
+          "y": 40,
+          "answer": "tape-c"
+        },
+        {
+          "id": "slot-4",
+          "label": "fourth",
+          "x": 80,
+          "y": 40,
+          "answer": "tape-d"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_tape",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-tape"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch-3"
+        }
+      ]
+    },
+    {
+      "id": "p-platform",
+      "type": "clutter",
+      "title": "Search the platform edge",
+      "image": "assets/images/clutter-platform.svg",
+      "prompt": "Find the three things that do not belong on a platform at dawn.",
+      "targets": [
+        {
+          "id": "t-key",
+          "label": "A brass key",
+          "polygon": [
+            {
+              "x": 10,
+              "y": 42
+            },
+            {
+              "x": 30,
+              "y": 38
+            },
+            {
+              "x": 30,
+              "y": 58
+            },
+            {
+              "x": 10,
+              "y": 62
+            }
+          ]
+        },
+        {
+          "id": "t-coins",
+          "label": "Three coins",
+          "polygon": [
+            {
+              "x": 57,
+              "y": 60
+            },
+            {
+              "x": 72,
+              "y": 56
+            },
+            {
+              "x": 74,
+              "y": 76
+            },
+            {
+              "x": 58,
+              "y": 78
+            }
+          ]
+        },
+        {
+          "id": "t-stub",
+          "label": "A torn ticket stub",
+          "polygon": [
+            {
+              "x": 34,
+              "y": 70
+            },
+            {
+              "x": 49,
+              "y": 70
+            },
+            {
+              "x": 49,
+              "y": 84
+            },
+            {
+              "x": 34,
+              "y": 84
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_key",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "brass-key"
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-key"
+        }
+      ]
+    },
+    {
+      "id": "p-bell",
+      "type": "tones",
+      "title": "Ring the platform bell",
+      "prompt": "Ring the three bells in the order the signalman says he heard them: the low bell, then the high bell, then the low bell again.",
+      "pillars": [
+        {
+          "id": "bell-low",
+          "label": "Low bell",
+          "hz": 220,
+          "size": 0.9
+        },
+        {
+          "id": "bell-mid",
+          "label": "Middle bell",
+          "hz": 330,
+          "size": 0.65
+        },
+        {
+          "id": "bell-high",
+          "label": "High bell",
+          "hz": 495,
+          "size": 0.4
+        },
+        {
+          "id": "bell-2",
+          "label": "Second bell",
+          "hz": 264,
+          "size": 0.8
+        },
+        {
+          "id": "bell-3",
+          "label": "Third bell",
+          "hz": 396,
+          "size": 0.55
+        }
+      ],
+      "solution": [
+        "bell-low",
+        "bell-high",
+        "bell-low"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_bell",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-bell"
+        }
+      ]
+    },
+    {
+      "id": "p-clock",
+      "type": "dial",
+      "title": "Set the waiting-room clock",
+      "prompt": "Somebody stopped this clock by hand. Set the three rings to the hour it stopped.",
+      "rings": [
+        [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "VII",
+          "VIII",
+          "IX",
+          "X",
+          "XI",
+          "XII"
+        ],
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      ],
+      "solution": [
+        "II",
+        "1",
+        "4"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_clock",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-clock"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch-4"
+        }
+      ]
+    },
+    {
+      "id": "p-guestbook",
+      "type": "clutter",
+      "title": "Read the guest book closely",
+      "image": "assets/images/clutter-guestbook.svg",
+      "prompt": "Find the three things on this page that do not agree with each other.",
+      "targets": [
+        {
+          "id": "t-sixth",
+          "label": "The sixth name, in red",
+          "polygon": [
+            {
+              "x": 54,
+              "y": 56
+            },
+            {
+              "x": 82,
+              "y": 56
+            },
+            {
+              "x": 82,
+              "y": 62
+            },
+            {
+              "x": 54,
+              "y": 62
+            }
+          ]
+        },
+        {
+          "id": "t-ink",
+          "label": "The date after midnight",
+          "polygon": [
+            {
+              "x": 54,
+              "y": 20
+            },
+            {
+              "x": 86,
+              "y": 20
+            },
+            {
+              "x": 86,
+              "y": 34
+            },
+            {
+              "x": 54,
+              "y": 34
+            }
+          ]
+        },
+        {
+          "id": "t-date",
+          "label": "A line pressed hard into the paper",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 20
+            },
+            {
+              "x": 46,
+              "y": 20
+            },
+            {
+              "x": 46,
+              "y": 56
+            },
+            {
+              "x": 12,
+              "y": 56
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_book",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-book"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "manifest"
+        }
+      ]
+    },
+    {
+      "id": "p-cashbox",
+      "type": "keypad",
+      "title": "The station cash box",
+      "mode": "numeric",
+      "solution": "1961",
+      "prompt": "Four figures. The year the hill line opened, if the plaque is to be believed.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_cash",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-cash"
+        }
+      ]
+    },
+    {
+      "id": "p-desk",
+      "type": "keypad",
+      "title": "The stationmaster's drawer",
+      "mode": "numeric",
+      "solution": "0214",
+      "prompt": "Four figures. The hour the clock in the waiting room was stopped.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_desk",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-desk"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "ledger-page"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch-5"
+        }
+      ]
+    },
+    {
+      "id": "p-tank",
+      "type": "sluice",
+      "title": "Bring the tank to its mark",
+      "prompt": "The tank should stand at nine steps at dawn. Bring it there.",
+      "start": 2,
+      "max": 12,
+      "goal": 9,
+      "gates": [
+        {
+          "id": "g-inlet",
+          "label": "Inlet valve",
+          "change": 3,
+          "glyph": "+"
+        },
+        {
+          "id": "g-main",
+          "label": "Main gate",
+          "change": 4,
+          "glyph": "++"
+        },
+        {
+          "id": "g-bleed",
+          "label": "Bleed cock",
+          "change": -2,
+          "glyph": "-"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_tank",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-tank"
+        }
+      ]
+    },
+    {
+      "id": "p-mirror",
+      "type": "mirrors",
+      "title": "Turn the signal mirror",
+      "prompt": "Turn the mirrors until the signal lamp throws light on the down home signal.",
+      "cols": 6,
+      "rows": 5,
+      "source": {
+        "col": 0,
+        "row": 1,
+        "dir": "right"
+      },
+      "target": {
+        "col": 4,
+        "row": 0,
+        "label": "Down home signal"
+      },
+      "mirrors": [
+        {
+          "id": "m1",
+          "col": 2,
+          "row": 1,
+          "turned": false
+        },
+        {
+          "id": "m2",
+          "col": 2,
+          "row": 3,
+          "turned": false
+        },
+        {
+          "id": "m3",
+          "col": 4,
+          "row": 3,
+          "turned": false
+        }
+      ],
+      "walls": [],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_mirror",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-mirror"
+        },
+        {
+          "type": "setFlag",
+          "flag": "proof_complete",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-proof"
+        }
+      ]
+    },
+    {
+      "id": "p-accuse",
+      "type": "place",
+      "title": "Name who, and how, and why",
+      "prompt": "Everything you need is on the table. Put the three answers where they belong.",
+      "notes": [
+        "The proof is in the journal. A wrong answer costs you nothing but time."
+      ],
+      "wrongText": "The night will not carry that answer.",
+      "pieces": [
+        {
+          "id": "sus-rukmini",
+          "label": "Rukmini Baig"
+        },
+        {
+          "id": "sus-tej",
+          "label": "Tej Ram"
+        },
+        {
+          "id": "sus-bhola",
+          "label": "Bhola"
+        },
+        {
+          "id": "sus-sundari",
+          "label": "Sundari"
+        },
+        {
+          "id": "sus-ansel",
+          "label": "Dr Ansel"
+        },
+        {
+          "id": "means-signal",
+          "label": "The signal set to halt"
+        },
+        {
+          "id": "means-cash",
+          "label": "The cash box"
+        },
+        {
+          "id": "means-bell",
+          "label": "The platform bell"
+        },
+        {
+          "id": "motive-grain",
+          "label": "Grain carried off the books"
+        },
+        {
+          "id": "motive-debt",
+          "label": "A gambling debt"
+        },
+        {
+          "id": "motive-jealousy",
+          "label": "A jealousy"
+        }
+      ],
+      "places": [
+        {
+          "id": "who",
+          "label": "Who ordered it",
+          "x": 20,
+          "y": 55,
+          "answer": "sus-rukmini"
+        },
+        {
+          "id": "how",
+          "label": "How it was done",
+          "x": 50,
+          "y": 55,
+          "answer": "means-signal"
+        },
+        {
+          "id": "why",
+          "label": "Why",
+          "x": 80,
+          "y": 55,
+          "answer": "motive-grain"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "winGame"
+        }
+      ]
+    },
+    {
+      "id": "p-lostproperty",
+      "type": "clutter",
+      "title": "Search under the bench",
+      "image": "assets/images/cu-bench.svg",
+      "prompt": "Find the three things a man does not leave behind when he runs away.",
+      "targets": [
+        {
+          "id": "lp-cap",
+          "label": "Devraj's cap",
+          "polygon": [
+            {
+              "x": 23.0,
+              "y": 47.0
+            },
+            {
+              "x": 37.0,
+              "y": 47.0
+            },
+            {
+              "x": 37.0,
+              "y": 63.0
+            },
+            {
+              "x": 23.0,
+              "y": 63.0
+            }
+          ]
+        },
+        {
+          "id": "lp-button",
+          "label": "A brass button",
+          "polygon": [
+            {
+              "x": 49.0,
+              "y": 64.0
+            },
+            {
+              "x": 55.0,
+              "y": 64.0
+            },
+            {
+              "x": 55.0,
+              "y": 72.0
+            },
+            {
+              "x": 49.0,
+              "y": 72.0
+            }
+          ]
+        },
+        {
+          "id": "lp-tally",
+          "label": "A grain tally stick",
+          "polygon": [
+            {
+              "x": 66.0,
+              "y": 42.0
+            },
+            {
+              "x": 78.0,
+              "y": 42.0
+            },
+            {
+              "x": 78.0,
+              "y": 62.0
+            },
+            {
+              "x": 66.0,
+              "y": 62.0
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_bench",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-cap"
+        }
+      ]
+    },
+    {
+      "id": "p-stall",
+      "type": "clutter",
+      "title": "Look along the counter",
+      "image": "assets/images/cu-stall.svg",
+      "prompt": "Find the three things that show the stall was busy after the last train.",
+      "targets": [
+        {
+          "id": "st-cup1",
+          "label": "A used cup",
+          "polygon": [
+            {
+              "x": 24.0,
+              "y": 54.0
+            },
+            {
+              "x": 32.0,
+              "y": 54.0
+            },
+            {
+              "x": 32.0,
+              "y": 66.0
+            },
+            {
+              "x": 24.0,
+              "y": 66.0
+            }
+          ]
+        },
+        {
+          "id": "st-cup2",
+          "label": "A second used cup",
+          "polygon": [
+            {
+              "x": 40.0,
+              "y": 56.0
+            },
+            {
+              "x": 48.0,
+              "y": 56.0
+            },
+            {
+              "x": 48.0,
+              "y": 68.0
+            },
+            {
+              "x": 40.0,
+              "y": 68.0
+            }
+          ]
+        },
+        {
+          "id": "st-note",
+          "label": "A folded note",
+          "polygon": [
+            {
+              "x": 61.0,
+              "y": 54.0
+            },
+            {
+              "x": 71.0,
+              "y": 54.0
+            },
+            {
+              "x": 71.0,
+              "y": 62.0
+            },
+            {
+              "x": 61.0,
+              "y": 62.0
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_stall",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-cups"
+        }
+      ]
+    },
+    {
+      "id": "p-timetable",
+      "type": "place",
+      "title": "Set the timetable right",
+      "prompt": "Four slips have fallen off the board. Put each train in its own row.",
+      "notes": [
+        "The rows run in the order the trains pass through the halt."
+      ],
+      "wrongText": "That train does not pass at that hour.",
+      "pieces": [
+        {
+          "id": "tt-up",
+          "label": "Up mail, 23:40"
+        },
+        {
+          "id": "tt-down",
+          "label": "Down mail, 02:14"
+        },
+        {
+          "id": "tt-goods",
+          "label": "Goods, 01:05"
+        },
+        {
+          "id": "tt-last",
+          "label": "Last passenger, 21:15"
+        },
+        {
+          "id": "tt-night",
+          "label": "Night special, 03:30"
+        },
+        {
+          "id": "tt-relief",
+          "label": "Relief engine, 05:00"
+        }
+      ],
+      "places": [
+        {
+          "id": "tt-p1",
+          "label": "21:15",
+          "x": 20,
+          "y": 45,
+          "answer": "tt-last"
+        },
+        {
+          "id": "tt-p2",
+          "label": "23:40",
+          "x": 40,
+          "y": 45,
+          "answer": "tt-up"
+        },
+        {
+          "id": "tt-p3",
+          "label": "01:05",
+          "x": 60,
+          "y": 45,
+          "answer": "tt-goods"
+        },
+        {
+          "id": "tt-p4",
+          "label": "02:14",
+          "x": 80,
+          "y": 45,
+          "answer": "tt-down"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_timetable",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-nostop"
+        }
+      ]
+    },
+    {
+      "id": "p-safe",
+      "type": "keypad",
+      "title": "The stationmaster safe",
+      "mode": "numeric",
+      "solution": "4102",
+      "prompt": "Four figures. The ledger totals, read the other way round.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_safe",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-safe"
+        }
+      ]
+    },
+    {
+      "id": "p-log",
+      "type": "note",
+      "title": "The signal log",
+      "style": "typewriter",
+      "pages": [
+        {
+          "heading": "Down home signal",
+          "body": "One line to each movement. At 2:08 there is a line, rubbed out so hard the paper has gone thin."
+        },
+        {
+          "heading": "Written again above it",
+          "body": "\"2:08 - down home to danger. No entry in the train register. T.R.\" Then, in a different pen: \"nothing to report.\""
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_log",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-log"
+        }
+      ]
+    },
+    {
+      "id": "p-lamp",
+      "type": "tones",
+      "title": "Work the lamp shutters",
+      "prompt": "The keeper signalled with the shutters. Play the three-flash pattern that halts a train: long, short, long.",
+      "pillars": [
+        {
+          "id": "lm-long1",
+          "label": "Long flash",
+          "hz": 180,
+          "size": 0.9
+        },
+        {
+          "id": "lm-short",
+          "label": "Short flash",
+          "hz": 420,
+          "size": 0.4
+        },
+        {
+          "id": "lm-long2",
+          "label": "Second long flash",
+          "hz": 200,
+          "size": 0.85
+        },
+        {
+          "id": "lm-double",
+          "label": "Double flash",
+          "hz": 300,
+          "size": 0.6
+        },
+        {
+          "id": "lm-dark",
+          "label": "Dark",
+          "hz": 120,
+          "size": 0.2
+        }
+      ],
+      "solution": [
+        "lm-long1",
+        "lm-short",
+        "lm-long2"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_lamp",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-lamp"
+        }
+      ]
+    },
+    {
+      "id": "p-bag",
+      "type": "place",
+      "title": "Sort the doctor's bag",
+      "prompt": "Three bottles, and three people who might have needed one. Put each where it belongs.",
+      "notes": [
+        "A chest physician carries little. What he carries says who he came for."
+      ],
+      "wrongText": "He would not have brought that for them.",
+      "pieces": [
+        {
+          "id": "bg-tonic",
+          "label": "A heart tonic"
+        },
+        {
+          "id": "bg-iodine",
+          "label": "Iodine and lint"
+        },
+        {
+          "id": "bg-laundry",
+          "label": "A blue laundry mark"
+        },
+        {
+          "id": "bg-sedative",
+          "label": "A sedative"
+        },
+        {
+          "id": "bg-spoon",
+          "label": "A silver spoon"
+        }
+      ],
+      "places": [
+        {
+          "id": "bg-p1",
+          "label": "For a cut head",
+          "x": 25,
+          "y": 50,
+          "answer": "bg-iodine"
+        },
+        {
+          "id": "bg-p2",
+          "label": "For a bad chest",
+          "x": 50,
+          "y": 50,
+          "answer": "bg-tonic"
+        },
+        {
+          "id": "bg-p3",
+          "label": "For a man who must sleep",
+          "x": 75,
+          "y": 50,
+          "answer": "bg-sedative"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_bag",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-bag"
+        }
+      ]
+    },
+    {
+      "id": "p-codebook",
+      "type": "note",
+      "title": "The district code book",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "Opening groups",
+          "body": "Every message begins with the office it is going to. The district office is 41. The traffic office is 12. The police post is 07."
+        },
+        {
+          "heading": "Why it matters",
+          "body": "The torn tape began with 41. Whatever Devraj was sending, he was sending it to the district office, in the proper form, on the office wire."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_code",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-code"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "office",
+      "name": "The telegraph office",
+      "kind": "room",
+      "nav": {
+        "right": "platform"
+      },
+      "layers": [
+        {
+          "id": "office-l-bg",
+          "name": "Office wall",
+          "depth": "background",
+          "src": "assets/images/office-bg.svg",
+          "parallax": 6
+        },
+        {
+          "id": "office-l-mid",
+          "name": "Desk and sounder",
+          "depth": "midground",
+          "src": "assets/images/office-mid.svg",
+          "parallax": 10
+        },
+        {
+          "id": "office-l-fg",
+          "name": "Hanging lamp",
+          "depth": "foreground",
+          "src": "assets/images/office-fg.svg",
+          "parallax": 18
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-dispatch",
+          "label": "The dispatch book",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 60,
+              "y": 58
+            },
+            {
+              "x": 76,
+              "y": 58
+            },
+            {
+              "x": 76,
+              "y": 66
+            },
+            {
+              "x": 60,
+              "y": 66
+            }
+          ],
+          "rules": [
+            {
+              "id": "r7395022099",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_dispatch",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Dispatch book",
+                  "text": "The last line is the half-written one. You have already read it."
+                }
+              ]
+            },
+            {
+              "id": "r3088881013",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-dispatch"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-tape",
+          "label": "The torn tape",
+          "cursor": "grab",
+          "polygon": [
+            {
+              "x": 44,
+              "y": 58
+            },
+            {
+              "x": 56,
+              "y": 58
+            },
+            {
+              "x": 56,
+              "y": 66
+            },
+            {
+              "x": 44,
+              "y": 66
+            }
+          ],
+          "rules": [
+            {
+              "id": "r3140653623",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_tape",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Tape",
+                  "text": "The strips are laid out. DOWN MAIL STOPPED WITHOUT ORDER."
+                }
+              ]
+            },
+            {
+              "id": "r2194269207",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-tape"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-office-window",
+          "label": "The window",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 68,
+              "y": 14
+            },
+            {
+              "x": 92,
+              "y": 14
+            },
+            {
+              "x": 92,
+              "y": 52
+            },
+            {
+              "x": 68,
+              "y": 52
+            }
+          ],
+          "rules": [
+            {
+              "id": "r7170068657",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The hill is still dark. Somewhere below, the down mail is waiting for a reason to move."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-codebook",
+          "label": "A code book",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 13.0,
+              "y": 60.0
+            },
+            {
+              "x": 27.0,
+              "y": 60.0
+            },
+            {
+              "x": 27.0,
+              "y": 72.0
+            },
+            {
+              "x": 13.0,
+              "y": 72.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-codebook-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-codebook"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "r6223528507",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "f_ch1",
+              "value": true
+            }
+          ],
+          "then": []
+        },
+        {
+          "id": "r6200569969",
+          "when": [],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "f_ch1",
+              "value": true
+            },
+            {
+              "type": "startChapter",
+              "chapterId": "ch-1"
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.62,
+        "warmth": 0.35,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "platform",
+      "name": "The platform",
+      "kind": "room",
+      "nav": {
+        "left": "office",
+        "right": "waiting"
+      },
+      "layers": [
+        {
+          "id": "plat-l-bg",
+          "name": "Night and hills",
+          "depth": "background",
+          "src": "assets/images/platform-bg.svg",
+          "parallax": 5
+        },
+        {
+          "id": "plat-l-mid",
+          "name": "Platform and station",
+          "depth": "midground",
+          "src": "assets/images/platform-mid.svg",
+          "parallax": 10
+        },
+        {
+          "id": "plat-l-fg",
+          "name": "Near lamp",
+          "depth": "foreground",
+          "src": "assets/images/platform-fg.svg",
+          "parallax": 20
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-plat-edge",
+          "label": "The platform edge",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 6,
+              "y": 66
+            },
+            {
+              "x": 46,
+              "y": 62
+            },
+            {
+              "x": 48,
+              "y": 84
+            },
+            {
+              "x": 4,
+              "y": 88
+            }
+          ],
+          "rules": [
+            {
+              "id": "r8241886548",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_key",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Platform",
+                  "text": "Coins, a ticket stub, and the brass key you have already taken."
+                }
+              ]
+            },
+            {
+              "id": "r5091477201",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-platform"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bell",
+          "label": "The bell on the lamp post",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 48,
+              "y": 20
+            },
+            {
+              "x": 56,
+              "y": 20
+            },
+            {
+              "x": 56,
+              "y": 34
+            },
+            {
+              "x": 48,
+              "y": 34
+            }
+          ],
+          "rules": [
+            {
+              "id": "r8888312996",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bell",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Bell",
+                  "text": "Two rings. A halt nobody wrote down."
+                }
+              ]
+            },
+            {
+              "id": "r4553602671",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-bell"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-bench",
+          "label": "The bench",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 53.0,
+              "y": 53.0
+            },
+            {
+              "x": 73.0,
+              "y": 53.0
+            },
+            {
+              "x": 73.0,
+              "y": 63.0
+            },
+            {
+              "x": 53.0,
+              "y": 63.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-bench-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-bench"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-stall",
+          "label": "The tea stall",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 11.0,
+              "y": 33.0
+            },
+            {
+              "x": 29.0,
+              "y": 33.0
+            },
+            {
+              "x": 29.0,
+              "y": 47.0
+            },
+            {
+              "x": 11.0,
+              "y": 47.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-stall-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-stall"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bhola",
+          "label": "Ask Bhola about the sacks",
+          "cursor": "talk",
+          "polygon": [
+            {
+              "x": 22.0,
+              "y": 23.0
+            },
+            {
+              "x": 38.0,
+              "y": 23.0
+            },
+            {
+              "x": 38.0,
+              "y": 37.0
+            },
+            {
+              "x": 22.0,
+              "y": 37.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-bhola-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-bhola"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Bhola",
+                  "text": "Eleven sacks, sahib. I notch them because I cannot read the sheet. Tonight the sheet said four."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.3,
+        "dust": 0.7
+      }
+    },
+    {
+      "id": "waiting",
+      "name": "The waiting room",
+      "kind": "room",
+      "nav": {
+        "left": "platform",
+        "right": "shed"
+      },
+      "layers": [
+        {
+          "id": "wait-l-bg",
+          "name": "Waiting room wall",
+          "depth": "background",
+          "src": "assets/images/waiting-bg.svg",
+          "parallax": 6
+        },
+        {
+          "id": "wait-l-mid",
+          "name": "Bench, clock and book",
+          "depth": "midground",
+          "src": "assets/images/waiting-mid.svg",
+          "parallax": 10
+        },
+        {
+          "id": "wait-l-fg",
+          "name": "Hanging lamp",
+          "depth": "foreground",
+          "src": "assets/images/waiting-fg.svg",
+          "parallax": 18
+        },
+        {
+          "id": "wait-l-hands",
+          "name": "The clock hands",
+          "depth": "foreground",
+          "src": "assets/images/waiting-hands-214.svg",
+          "parallax": 10,
+          "visible": false,
+          "rect": {
+            "x": 63.0,
+            "y": 19.4,
+            "w": 12.5,
+            "h": 22.2
+          },
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_clock",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-clock",
+          "label": "The stopped clock",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 62,
+              "y": 18
+            },
+            {
+              "x": 78,
+              "y": 18
+            },
+            {
+              "x": 78,
+              "y": 42
+            },
+            {
+              "x": 62,
+              "y": 42
+            }
+          ],
+          "rules": [
+            {
+              "id": "r2373001182",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_clock",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Clock",
+                  "text": "Two fourteen. Somebody stopped it by hand."
+                }
+              ]
+            },
+            {
+              "id": "r6617473450",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-clock"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-guestbook",
+          "label": "The guest book",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 80,
+              "y": 52
+            },
+            {
+              "x": 93,
+              "y": 52
+            },
+            {
+              "x": 93,
+              "y": 60
+            },
+            {
+              "x": 80,
+              "y": 60
+            }
+          ],
+          "rules": [
+            {
+              "id": "r2432135064",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_book",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Guest book",
+                  "text": "Six names. The sixth is in a different ink."
+                }
+              ]
+            },
+            {
+              "id": "r3059060321",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-guestbook"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-board",
+          "label": "The timetable",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 79.0,
+              "y": 22.0
+            },
+            {
+              "x": 93.0,
+              "y": 22.0
+            },
+            {
+              "x": 93.0,
+              "y": 38.0
+            },
+            {
+              "x": 79.0,
+              "y": 38.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-board-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-timetable"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.6
+      }
+    },
+    {
+      "id": "shed",
+      "name": "The goods shed",
+      "kind": "room",
+      "nav": {
+        "left": "waiting",
+        "right": "sm-room"
+      },
+      "layers": [
+        {
+          "id": "shed-l-bg",
+          "name": "Shed wall",
+          "depth": "background",
+          "src": "assets/images/shed-bg.svg",
+          "parallax": 6
+        },
+        {
+          "id": "shed-l-mid",
+          "name": "Crates and cash box",
+          "depth": "midground",
+          "src": "assets/images/shed-mid.svg",
+          "parallax": 10
+        },
+        {
+          "id": "shed-l-fg",
+          "name": "Foreground rope",
+          "depth": "foreground",
+          "src": "assets/images/shed-fg.svg",
+          "parallax": 18
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-cashbox",
+          "label": "The cash box",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 55,
+              "y": 52
+            },
+            {
+              "x": 65,
+              "y": 52
+            },
+            {
+              "x": 65,
+              "y": 60
+            },
+            {
+              "x": 55,
+              "y": 60
+            }
+          ],
+          "rules": [
+            {
+              "id": "r8219112865",
+              "when": [
+                {
+                  "type": "notHasItem",
+                  "itemId": "brass-key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Cash box",
+                  "text": "Locked, and the hasp is brass. A brass key would open it, if you had one."
+                }
+              ]
+            },
+            {
+              "id": "r8554854525",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_cash",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Cash box",
+                  "text": "Full to the last rupee. Nobody ran off with the takings."
+                }
+              ]
+            },
+            {
+              "id": "r3973109304",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-cashbox"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-crates",
+          "label": "The grain crates",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 10,
+              "y": 58
+            },
+            {
+              "x": 34,
+              "y": 56
+            },
+            {
+              "x": 34,
+              "y": 78
+            },
+            {
+              "x": 10,
+              "y": 80
+            }
+          ],
+          "rules": [
+            {
+              "id": "r8423146431",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "Sacks of grain, stacked for a train that is not on the sheet."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.68,
+        "warmth": 0.4,
+        "dust": 0.8
+      }
+    },
+    {
+      "id": "sm-room",
+      "name": "The stationmaster's room",
+      "kind": "room",
+      "nav": {
+        "left": "shed",
+        "right": "tower"
+      },
+      "layers": [
+        {
+          "id": "sm-l-bg",
+          "name": "Office wall and board",
+          "depth": "background",
+          "src": "assets/images/sm-bg.svg",
+          "parallax": 6
+        },
+        {
+          "id": "sm-l-mid",
+          "name": "Desk and drawer",
+          "depth": "midground",
+          "src": "assets/images/sm-mid.svg",
+          "parallax": 10
+        },
+        {
+          "id": "sm-l-fg",
+          "name": "Desk lamp",
+          "depth": "foreground",
+          "src": "assets/images/sm-fg.svg",
+          "parallax": 18
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-drawer",
+          "label": "The locked drawer",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 60,
+              "y": 62
+            },
+            {
+              "x": 78,
+              "y": 62
+            },
+            {
+              "x": 78,
+              "y": 70
+            },
+            {
+              "x": 60,
+              "y": 70
+            }
+          ],
+          "rules": [
+            {
+              "id": "r8271164296",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Drawer",
+                  "text": "Empty now. The ledger page is in your pocket."
+                }
+              ]
+            },
+            {
+              "id": "r4486164033",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-desk"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-noticeboard",
+          "label": "The notice board",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 10,
+              "y": 20
+            },
+            {
+              "x": 36,
+              "y": 20
+            },
+            {
+              "x": 36,
+              "y": 46
+            },
+            {
+              "x": 10,
+              "y": 46
+            }
+          ],
+          "rules": [
+            {
+              "id": "r4447694906",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Notices",
+                  "text": "Timetables, a safety notice, and a plaque: BH.AINSAR HALT OPENED 1961."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-safe",
+          "label": "The safe",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 79.0,
+              "y": 54.0
+            },
+            {
+              "x": 93.0,
+              "y": 54.0
+            },
+            {
+              "x": 93.0,
+              "y": 70.0
+            },
+            {
+              "x": 79.0,
+              "y": 70.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-safe-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-safe"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-bag",
+          "label": "A doctor's bag",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 15.0,
+              "y": 60.0
+            },
+            {
+              "x": 29.0,
+              "y": 60.0
+            },
+            {
+              "x": 29.0,
+              "y": 72.0
+            },
+            {
+              "x": 15.0,
+              "y": 72.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-bag-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-bag"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-rukmini",
+          "label": "The signature in the ledger",
+          "cursor": "talk",
+          "polygon": [
+            {
+              "x": 32.0,
+              "y": 47.0
+            },
+            {
+              "x": 48.0,
+              "y": 47.0
+            },
+            {
+              "x": 48.0,
+              "y": 57.0
+            },
+            {
+              "x": 32.0,
+              "y": 57.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-rukmini-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-rukmini-order"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "The ledger",
+                  "text": "Eleven unofficial halts, and the same signature under every one."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.62,
+        "warmth": 0.34,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "tower",
+      "name": "The water tower",
+      "kind": "room",
+      "nav": {
+        "left": "sm-room",
+        "right": "cabin"
+      },
+      "layers": [
+        {
+          "id": "tower-l-bg",
+          "name": "Night and hills",
+          "depth": "background",
+          "src": "assets/images/tower-bg.svg",
+          "parallax": 5
+        },
+        {
+          "id": "tower-l-mid",
+          "name": "Tank and legs",
+          "depth": "midground",
+          "src": "assets/images/tower-mid.svg",
+          "parallax": 10
+        },
+        {
+          "id": "tower-l-fg",
+          "name": "Foreground ground",
+          "depth": "foreground",
+          "src": "assets/images/tower-fg.svg",
+          "parallax": 18
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-tank",
+          "label": "The tank gauge",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 68,
+              "y": 24
+            },
+            {
+              "x": 72,
+              "y": 24
+            },
+            {
+              "x": 72,
+              "y": 54
+            },
+            {
+              "x": 68,
+              "y": 54
+            }
+          ],
+          "rules": [
+            {
+              "id": "r7909181652",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_tank",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Gauge",
+                  "text": "Nine steps. As it should be at dawn."
+                }
+              ]
+            },
+            {
+              "id": "r1026983376",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-tank"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-ladder",
+          "label": "The ladder",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 36,
+              "y": 40
+            },
+            {
+              "x": 44,
+              "y": 40
+            },
+            {
+              "x": 44,
+              "y": 84
+            },
+            {
+              "x": 36,
+              "y": 84
+            }
+          ],
+          "rules": [
+            {
+              "id": "r2913663527",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The rungs are wet four steps up, and dry above. Somebody stood in the water and waited."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-lamp",
+          "label": "The tower lamp",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 15.0,
+              "y": 42.0
+            },
+            {
+              "x": 29.0,
+              "y": 42.0
+            },
+            {
+              "x": 29.0,
+              "y": 58.0
+            },
+            {
+              "x": 15.0,
+              "y": 58.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-lamp-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-lamp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-tankhouse",
+          "label": "The padlock on the tank house",
+          "cursor": "talk",
+          "polygon": [
+            {
+              "x": 51.0,
+              "y": 60.0
+            },
+            {
+              "x": 65.0,
+              "y": 60.0
+            },
+            {
+              "x": 65.0,
+              "y": 72.0
+            },
+            {
+              "x": 51.0,
+              "y": 72.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-tankhouse-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-tank-house"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A new padlock, on the outside, on a door nobody uses."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.64,
+        "warmth": 0.22,
+        "dust": 0.75
+      }
+    },
+    {
+      "id": "cabin",
+      "name": "The signal cabin",
+      "kind": "room",
+      "nav": {
+        "left": "tower"
+      },
+      "layers": [
+        {
+          "id": "cab-l-bg",
+          "name": "Cabin window",
+          "depth": "background",
+          "src": "assets/images/cabin-bg.svg",
+          "parallax": 6
+        },
+        {
+          "id": "cab-l-mid",
+          "name": "Levers and mirror",
+          "depth": "midground",
+          "src": "assets/images/cabin-mid.svg",
+          "parallax": 10
+        },
+        {
+          "id": "cab-l-fg",
+          "name": "Foreground floor",
+          "depth": "foreground",
+          "src": "assets/images/cabin-fg.svg",
+          "parallax": 18
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-mirror",
+          "label": "The signal mirror",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 72,
+              "y": 48
+            },
+            {
+              "x": 88,
+              "y": 48
+            },
+            {
+              "x": 88,
+              "y": 80
+            },
+            {
+              "x": 72,
+              "y": 80
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1401723650",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_mirror",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Mirror",
+                  "text": "The lamp throws onto the down home signal. It was set to halt, and put back."
+                }
+              ]
+            },
+            {
+              "id": "r3979260875",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-mirror"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-accuse",
+          "label": "The signal log",
+          "cursor": "talk",
+          "polygon": [
+            {
+              "x": 8,
+              "y": 62
+            },
+            {
+              "x": 30,
+              "y": 62
+            },
+            {
+              "x": 30,
+              "y": 80
+            },
+            {
+              "x": 8,
+              "y": 80
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "proof_complete",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "r4848169104",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-accuse"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-log",
+          "label": "The signal log",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 11.0,
+              "y": 72.0
+            },
+            {
+              "x": 29.0,
+              "y": 72.0
+            },
+            {
+              "x": 29.0,
+              "y": 84.0
+            },
+            {
+              "x": 11.0,
+              "y": 84.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-log-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-log"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-tej",
+          "label": "Ask Tej about half past one",
+          "cursor": "talk",
+          "polygon": [
+            {
+              "x": 41.0,
+              "y": 16.0
+            },
+            {
+              "x": 59.0,
+              "y": 16.0
+            },
+            {
+              "x": 59.0,
+              "y": 28.0
+            },
+            {
+              "x": 41.0,
+              "y": 28.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-tej-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-tej-silent"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Tej Ram",
+                  "text": "Nothing after half past one. Nothing at all. Why does everybody keep asking me that?"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.3,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-bench",
+      "name": "Under the platform bench",
+      "kind": "closeup",
+      "parentId": "platform",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-bench-bg",
+          "name": "Under the platform bench",
+          "depth": "background",
+          "src": "assets/images/cu-bench.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-bench-search",
+          "label": "Search under the bench",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 4.0,
+              "y": 29.0
+            },
+            {
+              "x": 96.0,
+              "y": 29.0
+            },
+            {
+              "x": 96.0,
+              "y": 91.0
+            },
+            {
+              "x": 4.0,
+              "y": 91.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-bench-search-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bench",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Search under the bench",
+                  "text": "A cap, a brass button and a grain tally. You have taken what matters."
+                }
+              ]
+            },
+            {
+              "id": "hs-bench-search-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-lostproperty"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-stall",
+      "name": "The tea stall counter",
+      "kind": "closeup",
+      "parentId": "platform",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-stall-bg",
+          "name": "The tea stall counter",
+          "depth": "background",
+          "src": "assets/images/cu-stall.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-stall-search",
+          "label": "Look along the counter",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 4.0,
+              "y": 30.0
+            },
+            {
+              "x": 96.0,
+              "y": 30.0
+            },
+            {
+              "x": 96.0,
+              "y": 90.0
+            },
+            {
+              "x": 4.0,
+              "y": 90.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-stall-search-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_stall",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Look along the counter",
+                  "text": "Two cups, both used, and a folded note. Sundari was not alone."
+                }
+              ]
+            },
+            {
+              "id": "hs-stall-search-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-stall"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-timetable",
+      "name": "The timetable board",
+      "kind": "closeup",
+      "parentId": "waiting",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-timetable-bg",
+          "name": "The timetable board",
+          "depth": "background",
+          "src": "assets/images/cu-timetable.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-timetable",
+          "label": "Read the timetable",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 4.0,
+              "y": 10.0
+            },
+            {
+              "x": 96.0,
+              "y": 10.0
+            },
+            {
+              "x": 96.0,
+              "y": 90.0
+            },
+            {
+              "x": 4.0,
+              "y": 90.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-timetable-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_timetable",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Read the timetable",
+                  "text": "The down mail has no stop at Bhainsar. It never has."
+                }
+              ]
+            },
+            {
+              "id": "hs-timetable-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-timetable"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-safe",
+      "name": "The stationmaster safe",
+      "kind": "closeup",
+      "parentId": "sm-room",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-safe-bg",
+          "name": "The stationmaster safe",
+          "depth": "background",
+          "src": "assets/images/cu-safe.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-safe",
+          "label": "Turn the safe dial",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 20.0,
+              "y": 19.0
+            },
+            {
+              "x": 80.0,
+              "y": 19.0
+            },
+            {
+              "x": 80.0,
+              "y": 85.0
+            },
+            {
+              "x": 20.0,
+              "y": 85.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-safe-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_safe",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Turn the safe dial",
+                  "text": "Empty. The grain ledger page is in your pocket."
+                }
+              ]
+            },
+            {
+              "id": "hs-safe-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-safe"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-log",
+      "name": "The signal log",
+      "kind": "closeup",
+      "parentId": "cabin",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-log-bg",
+          "name": "The signal log",
+          "depth": "background",
+          "src": "assets/images/cu-log.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-log",
+          "label": "Read the log",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 4.0,
+              "y": 11.0
+            },
+            {
+              "x": 96.0,
+              "y": 11.0
+            },
+            {
+              "x": 96.0,
+              "y": 89.0
+            },
+            {
+              "x": 4.0,
+              "y": 89.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-log-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_log",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Read the log",
+                  "text": "The 2:08 entry has been rubbed out and written again above it."
+                }
+              ]
+            },
+            {
+              "id": "hs-log-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-log"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-lamp",
+      "name": "The tower lamp",
+      "kind": "closeup",
+      "parentId": "tower",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-lamp-bg",
+          "name": "The tower lamp",
+          "depth": "background",
+          "src": "assets/images/cu-lamp.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-lamp",
+          "label": "Work the lamp shutters",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 6.0,
+              "y": 11.0
+            },
+            {
+              "x": 94.0,
+              "y": 11.0
+            },
+            {
+              "x": 94.0,
+              "y": 85.0
+            },
+            {
+              "x": 6.0,
+              "y": 85.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-lamp-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_lamp",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Work the lamp shutters",
+                  "text": "Long, short, long. Halt, and stand by."
+                }
+              ]
+            },
+            {
+              "id": "hs-lamp-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-lamp"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-bag",
+      "name": "Dr Ansel's bag",
+      "kind": "closeup",
+      "parentId": "sm-room",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-bag-bg",
+          "name": "Dr Ansel's bag",
+          "depth": "background",
+          "src": "assets/images/cu-bag.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-bag",
+          "label": "Open the bag",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 20.0,
+              "y": 19.0
+            },
+            {
+              "x": 80.0,
+              "y": 19.0
+            },
+            {
+              "x": 80.0,
+              "y": 81.0
+            },
+            {
+              "x": 20.0,
+              "y": 81.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-bag-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bag",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Open the bag",
+                  "text": "Three bottles, one nearly empty. Somebody was treated here tonight."
+                }
+              ]
+            },
+            {
+              "id": "hs-bag-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-bag"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-codebook",
+      "name": "The district code book",
+      "kind": "closeup",
+      "parentId": "office",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-codebook-bg",
+          "name": "The district code book",
+          "depth": "background",
+          "src": "assets/images/cu-codebook.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-codebook",
+          "label": "Open the code book",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 5.0,
+              "y": 10.0
+            },
+            {
+              "x": 95.0,
+              "y": 10.0
+            },
+            {
+              "x": 95.0,
+              "y": 90.0
+            },
+            {
+              "x": 5.0,
+              "y": 90.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-codebook-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Open the code book",
+                  "text": "The opening group is the district office. Devraj was reporting, not running."
+                }
+              ]
+            },
+            {
+              "id": "hs-codebook-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-codebook"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    }
+  ],
+  "hints": [
+    {
+      "id": "h-dispatch",
+      "requiredFlagNotSet": "f_dispatch",
+      "nudgeText": "The dispatch book is open on the desk. Read past the last finished line.",
+      "explicitSolutionText": "Open the dispatch book on the telegraph desk and turn to the last page."
+    },
+    {
+      "id": "h-tape",
+      "requiredFlagNotSet": "f_tape",
+      "nudgeText": "Four strips, one message. Start with the words that name the train.",
+      "explicitSolutionText": "Order the strips: DOWN MAIL / STOPPED WITHOUT / ORDER - RUKMINI - / AND THE WIRE DIED."
+    },
+    {
+      "id": "h-platform",
+      "requiredFlagNotSet": "f_key",
+      "nudgeText": "Search the platform edge for things a station does not keep.",
+      "explicitSolutionText": "Find the brass key, the three coins and the torn ticket stub on the platform edge."
+    },
+    {
+      "id": "h-bell",
+      "requiredFlagNotSet": "f_bell",
+      "nudgeText": "Two rings after hours means a halt nobody wrote down. Ring it as he says he heard it.",
+      "explicitSolutionText": "Ring the low bell, then the high bell, then the low bell again."
+    },
+    {
+      "id": "h-clock",
+      "requiredFlagNotSet": "f_clock",
+      "nudgeText": "The clock did not run down. It was stopped. Set it to the minute the wire died.",
+      "explicitSolutionText": "Set the rings to II, 1, 4 - two fourteen."
+    },
+    {
+      "id": "h-guestbook",
+      "requiredFlagNotSet": "f_book",
+      "nudgeText": "Six people were here. The manifest names five. Look for the line that does not match.",
+      "explicitSolutionText": "Find the sixth name, the different ink and the date after midnight."
+    },
+    {
+      "id": "h-cashbox",
+      "requiredFlagNotSet": "f_cash",
+      "nudgeText": "The cash box wants a year. The station plaque carries one.",
+      "explicitSolutionText": "The code is 1961, the year the hill line opened."
+    },
+    {
+      "id": "h-desk",
+      "requiredFlagNotSet": "f_desk",
+      "nudgeText": "The drawer wants an hour, and you have just set that hour on a clock.",
+      "explicitSolutionText": "The code is 0214 - the hour the waiting-room clock was stopped."
+    },
+    {
+      "id": "h-tank",
+      "requiredFlagNotSet": "f_tank",
+      "nudgeText": "The tank is low. The valves will not overflow it or run it dry.",
+      "explicitSolutionText": "From 2: open the inlet valve (+3) to 5, then the main gate (+4) to 9."
+    },
+    {
+      "id": "h-mirror",
+      "requiredFlagNotSet": "f_mirror",
+      "nudgeText": "Light leaves the lamp going right. It has to come down, then along, then up.",
+      "explicitSolutionText": "Turn the first mirror and the second mirror. Leave the third as it is."
+    },
+    {
+      "id": "h-accuse",
+      "requiredFlagNotSet": "win_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "proof_complete",
+          "value": true
+        }
+      ],
+      "nudgeText": "You have every piece. Who gave the order, what was done, and what was being carried off?",
+      "explicitSolutionText": "Rukmini Baig ordered it; the signal was set to halt; the motive was grain carried off the books."
+    },
+    {
+      "id": "h-bench",
+      "requiredFlagNotSet": "f_bench",
+      "nudgeText": "Look under the bench, where a man would drop things in a hurry.",
+      "explicitSolutionText": "Find the cap, the brass button and the grain tally stick."
+    },
+    {
+      "id": "h-stall",
+      "requiredFlagNotSet": "f_stall",
+      "nudgeText": "Count the cups. One cup is one person.",
+      "explicitSolutionText": "Find the two used cups and the folded note."
+    },
+    {
+      "id": "h-timetable",
+      "requiredFlagNotSet": "f_timetable",
+      "nudgeText": "Put the trains in the order they pass, earliest first.",
+      "explicitSolutionText": "21:15 last passenger, 23:40 up mail, 01:05 goods, 02:14 down mail."
+    },
+    {
+      "id": "h-safe",
+      "requiredFlagNotSet": "f_safe",
+      "nudgeText": "The ledger total, read the other way round.",
+      "explicitSolutionText": "The safe code is 4102."
+    },
+    {
+      "id": "h-log",
+      "requiredFlagNotSet": "f_log",
+      "nudgeText": "Something was rubbed out at 2:08. Read what was written above it.",
+      "explicitSolutionText": "Open the signal log and turn to the page with the erased line."
+    },
+    {
+      "id": "h-lamp",
+      "requiredFlagNotSet": "f_lamp",
+      "nudgeText": "Halt and stand by is long, short, long.",
+      "explicitSolutionText": "Work the first long flash, the short flash, then the second long flash."
+    },
+    {
+      "id": "h-bag",
+      "requiredFlagNotSet": "f_bag",
+      "nudgeText": "A chest physician brought iodine and a sedative. Who needed those?",
+      "explicitSolutionText": "Iodine for a cut head, the tonic for a bad chest, the sedative for a man who must sleep."
+    },
+    {
+      "id": "h-code",
+      "requiredFlagNotSet": "f_code",
+      "nudgeText": "Every message opens with the office it is going to. Look up 41.",
+      "explicitSolutionText": "Open the district code book. 41 is the district office."
+    }
+  ],
+  "journal": {
+    "people": [
+      {
+        "id": "p-rukmini",
+        "name": "Rukmini Baig",
+        "role": "Stationmaster",
+        "about": "Twenty-two years on the hill line, and the only person who can halt a train here without asking anyone. Signs for everything that moves through Bhainsar, and for a good deal that does not. Keeps her own ledger, which is the first thing anybody should find suspicious."
+      },
+      {
+        "id": "p-tej",
+        "name": "Tej Ram",
+        "role": "Signalman",
+        "about": "Keeps the cabin and the log. Says he heard nothing after half past one, and says it before anyone asks him. The log has a line rubbed out at 2:08 in his hand."
+      },
+      {
+        "id": "p-bhola",
+        "name": "Bhola",
+        "role": "Goods porter",
+        "about": "Carries what the down mail leaves, and counts it on a stick because he cannot read the sheets. Slept on the job, by his own account, and is ashamed of it. His stick is notched for eleven sacks."
+      },
+      {
+        "id": "p-sundari",
+        "name": "Sundari",
+        "role": "Tea seller on the platform",
+        "about": "Stays open past the last train, which nobody has questioned until tonight. Poured two cups after the last passenger went through. Will not say who drank the second."
+      },
+      {
+        "id": "p-ansel",
+        "name": "Dr Ansel",
+        "role": "Passenger who missed the down mail",
+        "about": "A chest physician from the plains, stranded by a slow tonga. Kind, tired, and carrying iodine, lint and a sedative, and nothing at all for a chest. Came up this hill for one man, and will not say which."
+      }
+    ],
+    "clues": [
+      {
+        "id": "c-wire",
+        "title": "The wire died mid-word",
+        "text": "The dispatch book ends at 2:14 with a half-written word. Devraj was sending when the line went dead.",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-tape",
+        "title": "The torn tape",
+        "text": "Reassembled, the tape reads: DOWN MAIL STOPPED WITHOUT ORDER - RUKMINI - AND THE WIRE DIED.",
+        "personId": "p-rukmini"
+      },
+      {
+        "id": "c-key",
+        "title": "A brass key on the platform",
+        "text": "A brass key, worn bright at the bow. It fits the goods shed, and Devraj never carried one."
+      },
+      {
+        "id": "c-bell",
+        "title": "Two rings after hours",
+        "text": "The platform bell was rung twice at about 2:10. Two rings is the old signal for an unscheduled halt."
+      },
+      {
+        "id": "c-clock",
+        "title": "The waiting-room clock",
+        "text": "The clock was stopped by hand at 2:14, not run down. Somebody wanted the hour remembered.",
+        "personId": "p-sundari"
+      },
+      {
+        "id": "c-book",
+        "title": "A name added in another hand",
+        "text": "The guest book has a sixth name for the night, added after midnight in different ink: a name that appears on no manifest."
+      },
+      {
+        "id": "c-cash",
+        "title": "The cash box is full",
+        "text": "The station cash box holds every rupee it should. Devraj did not run with the takings."
+      },
+      {
+        "id": "c-desk",
+        "title": "The stationmaster ledger",
+        "text": "Rukmini's ledger shows grain loaded off the books on eleven nights. The eleventh is tonight.",
+        "personId": "p-rukmini"
+      },
+      {
+        "id": "c-tank",
+        "title": "The water tank is low",
+        "text": "The tank should be full at dawn. It is four steps low, as though a man stood in it for an hour."
+      },
+      {
+        "id": "c-mirror",
+        "title": "The signal was set to halt",
+        "text": "The cabin mirror shows the down signal set to halt at 2:08, then put back. Tej never logged it.",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-proof",
+        "title": "What the night adds up to",
+        "text": "Rukmini ordered the halt; Tej threw the signal; the down mail stopped to take off grain. Devraj saw it, reached for the district wire, and was shut in the tank house to keep him quiet."
+      },
+      {
+        "id": "c-cap",
+        "title": "A cap left behind",
+        "text": "Devraj's own cap was under the bench, with a brass button torn off his coat beside it. A man running away takes his cap."
+      },
+      {
+        "id": "c-cups",
+        "title": "Two cups after the last train",
+        "text": "Sundari poured two cups after the last passenger train. One was drunk by someone who left a folded note under the saucer.",
+        "personId": "p-sundari"
+      },
+      {
+        "id": "c-nostop",
+        "title": "The down mail has no stop here",
+        "text": "On the timetable the down mail passes Bhainsar at 2:14 without stopping. It stopped tonight, and the timetable was never altered."
+      },
+      {
+        "id": "c-safe",
+        "title": "The safe held nothing",
+        "text": "The safe was empty except for a second page of grain weights, in the same hand as the ledger.",
+        "personId": "p-rukmini"
+      },
+      {
+        "id": "c-log",
+        "title": "An entry rubbed out",
+        "text": "The signal log shows the down home signal put to danger at 2:08, then the entry rubbed out and replaced with \"nothing to report\".",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-lamp",
+        "title": "Two long flashes",
+        "text": "The tower lamp was worked in three flashes, long, short, long, at about 2:05 - the old signal for halt and stand by. Somebody on the tower was stopping that train."
+      },
+      {
+        "id": "c-bag",
+        "title": "A doctor who came for one man",
+        "text": "Dr Ansel's bag holds iodine, lint and a sedative, and nothing for a chest. He did not come to this hill for a patient he admits to.",
+        "personId": "p-ansel"
+      },
+      {
+        "id": "c-code",
+        "title": "Sent in the proper form",
+        "text": "The torn tape opened with 41, the district office. Devraj was not sending a private cry for help. He was filing a report on the office wire."
+      },
+      {
+        "id": "c-bhola",
+        "title": "Bhola counted eleven sacks",
+        "text": "Bhola's tally stick is notched for eleven sacks. Tonight's manifest lists four. He was counting what he was told not to count.",
+        "personId": "p-bhola"
+      },
+      {
+        "id": "c-tej-silent",
+        "title": "Tej says it a little too often",
+        "text": "Tej has told three people he heard nothing after half past one. Nobody had asked him.",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-rukmini-order",
+        "title": "The same signature eleven times",
+        "text": "Every unofficial halt needs a signature. The ledger carries the same one under every entry.",
+        "personId": "p-rukmini"
+      },
+      {
+        "id": "c-tank-house",
+        "title": "A padlock on the tank house",
+        "text": "The tank house is padlocked from the outside. A padlock that new, on a door nobody uses, is a statement."
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "ch-1",
+      "title": "The line goes dead",
+      "text": "You reach Bhainsar at first light. The office lamp is still burning, which means somebody left it burning, which means somebody meant to come back. Devraj Mistry is not in his chair. The sounder is cold. The dispatch book is open at a line that stops in the middle of a word.",
+      "image": "assets/images/office-bg.svg"
+    },
+    {
+      "id": "ch-2",
+      "title": "The telegram that stopped midway",
+      "text": "The tape is torn into four strips, and the strips are not where a man in a hurry would leave them. They are laid out on the desk, almost in order, as though somebody began to read them and was interrupted.",
+      "image": "assets/images/office-mid.svg"
+    },
+    {
+      "id": "ch-3",
+      "title": "The name in the book",
+      "text": "Six people were on this platform at two in the morning. The manifest names five. The sixth line is in a different ink, in a different hand, and the date above it has been changed. Nobody adds a name to a station book at midnight for a good reason.",
+      "image": "assets/images/waiting-mid.svg"
+    },
+    {
+      "id": "ch-4",
+      "title": "The 2:14 that did stop",
+      "text": "The down mail stopped where it has no business stopping, the tank is four steps low, and the lamp on the tower was worked in two long flashes. Three separate things, all pointing at the same four minutes.",
+      "image": "assets/images/tower-mid.svg"
+    },
+    {
+      "id": "ch-5",
+      "title": "What the night adds up to",
+      "text": "Everything you need is already on the table. The cap under the bench, the second cup, the erased line, the two long flashes, the grain on eleven nights. Name who gave the order, and how it was done, and why.",
+      "image": "assets/images/cabin-mid.svg"
+    }
+  ],
+  "map": {
+    "title": "Bhainsar halt",
+    "doorTotal": 6,
+    "travel": true,
+    "rooms": [
+      {
+        "id": "map-office",
+        "name": "Telegraph office",
+        "viewIds": [
+          "office"
+        ],
+        "polygon": [
+          {
+            "x": 6,
+            "y": 20
+          },
+          {
+            "x": 28,
+            "y": 20
+          },
+          {
+            "x": 28,
+            "y": 46
+          },
+          {
+            "x": 6,
+            "y": 46
+          }
+        ]
+      },
+      {
+        "id": "map-platform",
+        "name": "Platform",
+        "viewIds": [
+          "platform"
+        ],
+        "polygon": [
+          {
+            "x": 30,
+            "y": 20
+          },
+          {
+            "x": 52,
+            "y": 20
+          },
+          {
+            "x": 52,
+            "y": 46
+          },
+          {
+            "x": 30,
+            "y": 46
+          }
+        ]
+      },
+      {
+        "id": "map-waiting",
+        "name": "Waiting room",
+        "viewIds": [
+          "waiting"
+        ],
+        "polygon": [
+          {
+            "x": 54,
+            "y": 20
+          },
+          {
+            "x": 76,
+            "y": 20
+          },
+          {
+            "x": 76,
+            "y": 46
+          },
+          {
+            "x": 54,
+            "y": 46
+          }
+        ]
+      },
+      {
+        "id": "map-shed",
+        "name": "Goods shed",
+        "viewIds": [
+          "shed"
+        ],
+        "polygon": [
+          {
+            "x": 6,
+            "y": 50
+          },
+          {
+            "x": 28,
+            "y": 50
+          },
+          {
+            "x": 28,
+            "y": 76
+          },
+          {
+            "x": 6,
+            "y": 76
+          }
+        ]
+      },
+      {
+        "id": "map-sm",
+        "name": "Stationmaster's room",
+        "viewIds": [
+          "sm-room"
+        ],
+        "polygon": [
+          {
+            "x": 30,
+            "y": 50
+          },
+          {
+            "x": 52,
+            "y": 50
+          },
+          {
+            "x": 52,
+            "y": 76
+          },
+          {
+            "x": 30,
+            "y": 76
+          }
+        ]
+      },
+      {
+        "id": "map-tower",
+        "name": "Water tower",
+        "viewIds": [
+          "tower"
+        ],
+        "polygon": [
+          {
+            "x": 54,
+            "y": 50
+          },
+          {
+            "x": 76,
+            "y": 50
+          },
+          {
+            "x": 76,
+            "y": 76
+          },
+          {
+            "x": 54,
+            "y": 76
+          }
+        ]
+      },
+      {
+        "id": "map-cabin",
+        "name": "Signal cabin",
+        "viewIds": [
+          "cabin"
+        ],
+        "polygon": [
+          {
+            "x": 78,
+            "y": 50
+          },
+          {
+            "x": 96,
+            "y": 50
+          },
+          {
+            "x": 96,
+            "y": 76
+          },
+          {
+            "x": 78,
+            "y": 76
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "id": "door-office",
+        "name": "Office door",
+        "x": 17,
+        "y": 33
+      },
+      {
+        "id": "door-platform",
+        "name": "Platform step",
+        "x": 41,
+        "y": 33
+      },
+      {
+        "id": "door-waiting",
+        "name": "Waiting room door",
+        "x": 65,
+        "y": 33
+      },
+      {
+        "id": "door-shed",
+        "name": "Shed door",
+        "x": 17,
+        "y": 63
+      },
+      {
+        "id": "door-sm",
+        "name": "Stationmaster's door",
+        "x": 41,
+        "y": 63
+      },
+      {
+        "id": "door-cabin",
+        "name": "Cabin stair",
+        "x": 87,
+        "y": 63
+      }
+    ]
+  },
+  "victory": {
+    "title": "The line is open again",
+    "text": "You name Rukmini Baig, the signal set to halt, and eleven nights of grain carried off the books. By noon the district officer is on the platform, and the tank house is open. Devraj Mistry walks out of it on his own feet, stiff and furious and very much alive. He had been shouting into the pipe for two hours and nobody on the hill had thought to listen."
+  }
+}
