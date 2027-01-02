@@ -627,95 +627,6 @@
       ]
     },
     {
-      "id": "p-accuse",
-      "type": "place",
-      "title": "Name who, and how, and why",
-      "prompt": "Everything you need is on the table. Put the three answers where they belong.",
-      "notes": [
-        "The proof is in the journal. A wrong answer costs you nothing but time."
-      ],
-      "wrongText": "The night will not carry that answer.",
-      "pieces": [
-        {
-          "id": "sus-rukmini",
-          "label": "Rukmini Baig"
-        },
-        {
-          "id": "sus-tej",
-          "label": "Tej Ram"
-        },
-        {
-          "id": "sus-bhola",
-          "label": "Bhola"
-        },
-        {
-          "id": "sus-sundari",
-          "label": "Sundari"
-        },
-        {
-          "id": "sus-ansel",
-          "label": "Dr Ansel"
-        },
-        {
-          "id": "means-signal",
-          "label": "The signal set to halt"
-        },
-        {
-          "id": "means-cash",
-          "label": "The cash box"
-        },
-        {
-          "id": "means-bell",
-          "label": "The platform bell"
-        },
-        {
-          "id": "motive-grain",
-          "label": "Grain carried off the books"
-        },
-        {
-          "id": "motive-debt",
-          "label": "A gambling debt"
-        },
-        {
-          "id": "motive-jealousy",
-          "label": "A jealousy"
-        }
-      ],
-      "places": [
-        {
-          "id": "who",
-          "label": "Who ordered it",
-          "x": 20,
-          "y": 55,
-          "answer": "sus-rukmini"
-        },
-        {
-          "id": "how",
-          "label": "How it was done",
-          "x": 50,
-          "y": 55,
-          "answer": "means-signal"
-        },
-        {
-          "id": "why",
-          "label": "Why",
-          "x": 80,
-          "y": 55,
-          "answer": "motive-grain"
-        }
-      ],
-      "onSolve": [
-        {
-          "type": "setFlag",
-          "flag": "win_done",
-          "value": true
-        },
-        {
-          "type": "winGame"
-        }
-      ]
-    },
-    {
       "id": "p-lostproperty",
       "type": "clutter",
       "title": "Search under the bench",
@@ -1485,6 +1396,99 @@
         {
           "type": "addClue",
           "clueId": "c-ansel-record"
+        }
+      ]
+    },
+    {
+      "id": "p-accuse",
+      "type": "place",
+      "title": "Name who, and how, and why",
+      "prompt": "Everything you need is on the table. Put the three answers where they belong.",
+      "notes": [
+        "The proof is in the journal. A wrong answer costs you nothing but time."
+      ],
+      "wrongText": "The night will not carry that answer.",
+      "pieces": [
+        {
+          "id": "sus-rukmini",
+          "label": "Rukmini Baig"
+        },
+        {
+          "id": "sus-tej",
+          "label": "Tej Ram"
+        },
+        {
+          "id": "sus-bhola",
+          "label": "Bhola"
+        },
+        {
+          "id": "sus-sundari",
+          "label": "Sundari"
+        },
+        {
+          "id": "sus-ansel",
+          "label": "Dr Ansel"
+        },
+        {
+          "id": "means-signal",
+          "label": "The signal set to halt"
+        },
+        {
+          "id": "means-cash",
+          "label": "The cash box"
+        },
+        {
+          "id": "means-bell",
+          "label": "The platform bell"
+        },
+        {
+          "id": "motive-grain",
+          "label": "Grain carried off the books"
+        },
+        {
+          "id": "motive-debt",
+          "label": "A gambling debt"
+        },
+        {
+          "id": "motive-jealousy",
+          "label": "A jealousy"
+        }
+      ],
+      "places": [
+        {
+          "id": "who",
+          "label": "Who ordered it",
+          "x": 20,
+          "y": 55,
+          "answer": "sus-rukmini"
+        },
+        {
+          "id": "how",
+          "label": "How it was done",
+          "x": 50,
+          "y": 55,
+          "answer": "means-signal"
+        },
+        {
+          "id": "why",
+          "label": "Why",
+          "x": 80,
+          "y": 55,
+          "answer": "motive-grain"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "addClue",
+          "clueId": "c-proof"
+        },
+        {
+          "type": "setFlag",
+          "flag": "win_done",
+          "value": true
+        },
+        {
+          "type": "winGame"
         }
       ]
     }
@@ -3819,10 +3823,6 @@
                   "type": "setFlag",
                   "flag": "proof_complete",
                   "value": true
-                },
-                {
-                  "type": "addClue",
-                  "clueId": "c-proof"
                 },
                 {
                   "type": "openPuzzle",
