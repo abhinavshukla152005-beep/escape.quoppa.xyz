@@ -6,7 +6,7 @@
   "description": "A hill railway halt in 1961. The night telegraphist is gone, the office lamp is still burning, and the last line in the dispatch book is half written. Six people were on this platform at two in the morning and the manifest names five. Work the station room by room, fill the journal, and end by naming who gave the order, how it was done, and why.",
   "author": "Abhinav Shukla",
   "difficulty": "hard",
-  "estimatedMinutes": 40,
+  "estimatedMinutes": 50,
   "cover": "assets/images/cover.svg",
   "startView": "office",
   "intro": "You are the relief telegraphist. You have come up the hill to a station that is pretending nothing happened. The down mail is held below, the district office wants a line that has gone dead, and the man who should be in that chair is not in it.\n\nHow this works: click anything that might tell you something. What you find is kept in your journal. The map moves you between the platform, the sheds and the tower. If a puzzle stops making sense, the Hint button points you at the next step without giving the answer away.\n\nStart with the dispatch book on the desk. The line stops in the middle of a word.",
