@@ -3093,7 +3093,7 @@
                 {
                   "type": "showDialogue",
                   "speaker": "You",
-                  "text": "BHAINSAR HALT — OPENED 1961. The date is cut deep, not painted. The cash box code and the safe figures both borrow from the plaque, but the year tells you nothing about who used the room after midnight."
+                  "text": "BHAINSAR HALT — OPENED 1961. The date is cut deep, not painted. The cash box code comes from the plaque; the safe figures come from the ledger. The year tells you nothing about who used the room after midnight."
                 }
               ]
             }
@@ -4630,11 +4630,34 @@
             },
             {
               "id": "hs-safe-go",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": true
+                }
+              ],
               "then": [
                 {
                   "type": "openPuzzle",
                   "puzzleId": "p-safe"
+                }
+              ]
+            },
+            {
+              "id": "hs-safe-need-ledger",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The safe dial asks for figures that belong to the station ledger. Open the stationmaster's drawer and read the page before trying the safe."
                 }
               ]
             }
@@ -4708,7 +4731,13 @@
             },
             {
               "id": "hs-safe-hinge-first",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": true
+                }
+              ],
               "then": [
                 {
                   "type": "showDialogue",
@@ -4718,6 +4747,23 @@
                 {
                   "type": "openPuzzle",
                   "puzzleId": "p-safe"
+                }
+              ]
+            },
+            {
+              "id": "hs-safe-hinge-need-ledger",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The safe hinge is marked by a ledger grain husk. Read the ledger page in the stationmaster's drawer before trying the safe."
                 }
               ]
             }
@@ -4998,11 +5044,34 @@
             },
             {
               "id": "hs-lamp-go",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": true
+                }
+              ],
               "then": [
                 {
                   "type": "openPuzzle",
                   "puzzleId": "p-lamp"
+                }
+              ]
+            },
+            {
+              "id": "hs-lamp-need-codebook",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The shutter order is in the district code book. Read the entry for 41 before working the lamp."
                 }
               ]
             }
@@ -5050,7 +5119,13 @@
             },
             {
               "id": "hs-lamp-shutter-open",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": true
+                }
+              ],
               "then": [
                 {
                   "type": "showDialogue",
@@ -5060,6 +5135,23 @@
                 {
                   "type": "openPuzzle",
                   "puzzleId": "p-lamp"
+                }
+              ]
+            },
+            {
+              "id": "hs-lamp-shutter-need-codebook",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The shutter pattern is recorded in the district code book. Read the entry for 41 before testing the lamp."
                 }
               ]
             }
