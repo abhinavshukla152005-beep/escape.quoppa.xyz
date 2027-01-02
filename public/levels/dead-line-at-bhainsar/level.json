@@ -314,13 +314,13 @@
         },
         {
           "id": "bell-2",
-          "label": "Second bell",
+          "label": "Cracked bell",
           "hz": 264,
           "size": 0.8
         },
         {
           "id": "bell-3",
-          "label": "Third bell",
+          "label": "Rusted bell",
           "hz": 396,
           "size": 0.55
         }
@@ -1969,11 +1969,28 @@
             },
             {
               "id": "r4553602671",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_dispatch",
+                  "value": true
+                }
+              ],
               "then": [
                 {
                   "type": "openPuzzle",
                   "puzzleId": "p-bell"
+                }
+              ]
+            },
+            {
+              "id": "r-bell-not-yet",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "Five stones on the bell and no marks on any of them. You do not know the order yet. The dispatch book on the desk records the strokes."
                 }
               ]
             }
