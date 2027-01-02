@@ -6,7 +6,7 @@
   "description": "A hill railway halt in 1961. The night telegraphist is gone, the office lamp is still burning, and the last line in the dispatch book is half written. Six people were on this platform at two in the morning and the manifest names five. Work the station room by room, fill the journal, and end by naming who gave the order, how it was done, and why.",
   "author": "Abhinav Shukla",
   "difficulty": "hard",
-  "estimatedMinutes": 100,
+  "estimatedMinutes": 40,
   "cover": "assets/images/cover.svg",
   "startView": "office",
   "intro": "You are the relief telegraphist, and you have come up the hill to a station that is pretending nothing happened. The down mail is held below, the district office is waiting for a line that has gone dead, and the man who should be in that chair is not in it.",
@@ -35,7 +35,14 @@
     "f_log": false,
     "f_lamp": false,
     "f_bag": false,
-    "f_code": false
+    "f_code": false,
+    "f-cargo-returns": false,
+    "f-night-sequence": false,
+    "f-sundari-note": false,
+    "f-devraj-message": false,
+    "f-tej-carbon": false,
+    "f-rukmini-copies": false,
+    "f-ansel-record": false
   },
   "items": [
     {
@@ -1091,7 +1098,7 @@
       "places": [
         {
           "id": "bg-p1",
-          "label": "For a cut head",
+          "label": "For a split palm",
           "x": 25,
           "y": 50,
           "answer": "bg-iodine"
@@ -2847,7 +2854,7 @@
                 {
                   "type": "showDialogue",
                   "speaker": "Notices",
-                  "text": "Timetables, a safety notice, and a plaque: BH.AINSAR HALT OPENED 1961."
+                  "text": "Timetables, a safety notice, and a plaque: BHAINSAR HALT OPENED 1961."
                 }
               ]
             }
@@ -3069,7 +3076,7 @@
                 {
                   "type": "showDialogue",
                   "speaker": "You",
-                  "text": "BH AINSAR HALT — OPENED 1961. The date is cut deep, not painted. The cash box code and the safe figures both borrow from the plaque, but the year tells you nothing about who used the room after midnight."
+                  "text": "BHAINSAR HALT — OPENED 1961. The date is cut deep, not painted. The cash box code and the safe figures both borrow from the plaque, but the year tells you nothing about who used the room after midnight."
                 }
               ]
             }
@@ -3662,7 +3669,7 @@
           ],
           "rules": [
             {
-              "id": "r-name-it-with-five-chapters",
+              "id": "r-name-it-with-all-records",
               "when": [
                 {
                   "type": "flagEquals",
@@ -3676,7 +3683,87 @@
                 },
                 {
                   "type": "flagEquals",
-                  "flag": "f-sundari-note",
+                  "flag": "f_key",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bell",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_clock",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_book",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_cash",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_tank",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_mirror",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bench",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_stall",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_timetable",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_safe",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_log",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_lamp",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bag",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-cargo-returns",
                   "value": true
                 },
                 {
@@ -3686,7 +3773,27 @@
                 },
                 {
                   "type": "flagEquals",
+                  "flag": "f-sundari-note",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-devraj-message",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-tej-carbon",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
                   "flag": "f-rukmini-copies",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-ansel-record",
                   "value": true
                 }
               ],
@@ -3713,7 +3820,7 @@
                 {
                   "type": "showDialogue",
                   "speaker": "Your own notes",
-                  "text": "The accusation needs one finding from each chapter: the dead wire, the telegram, the hidden witness, the four-minute sequence, and the private receipts. Finish those records before naming anyone."
+                  "text": "The case is not ready. Search every room and compare the station records before naming anyone; the goods returns and the signal mirror matter as much as the dispatch and the private receipts."
                 }
               ]
             }
@@ -5408,7 +5515,7 @@
       "id": "h-bag",
       "requiredFlagNotSet": "f_bag",
       "nudgeText": "A chest physician brought iodine and a sedative. Who needed those?",
-      "explicitSolutionText": "Iodine for a cut head, the tonic for a bad chest, the sedative for a man who must sleep."
+      "explicitSolutionText": "Iodine and lint for Devraj's split right palm, the tonic for a bad chest, the sedative for a man who must sleep."
     },
     {
       "id": "h-code",
