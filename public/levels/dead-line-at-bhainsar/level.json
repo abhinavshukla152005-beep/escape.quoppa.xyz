@@ -57,7 +57,7 @@
       "name": "Ledger page",
       "icon": "assets/images/sm-mid.svg",
       "description": "A page torn from the stationmaster ledger.",
-      "lore": "Eleven columns of grain, none of them paid for."
+      "lore": "Eleven columns of grain, none of them paid for. The total comes to 2,014 maunds."
     },
     {
       "id": "manifest",
@@ -4306,6 +4306,26 @@
                 },
                 {
                   "type": "flagEquals",
+                  "flag": "f_dispatch",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_lamp",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bell",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_mirror",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
                   "flag": "f-night-sequence",
                   "value": false
                 }
@@ -4347,7 +4367,7 @@
                 {
                   "type": "showDialogue",
                   "speaker": "Read the timetable",
-                  "text": "The down mail has no stop at Bhainsar. It never has."
+                  "text": "The down mail has no scheduled stop at Bhainsar. Keep that beside the dispatch, lamp, bell and cabin records; the pinholes may make sense once those accounts agree."
                 }
               ]
             },
@@ -4413,6 +4433,26 @@
                 },
                 {
                   "type": "flagEquals",
+                  "flag": "f_dispatch",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_lamp",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bell",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_mirror",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
                   "flag": "f-night-sequence",
                   "value": false
                 }
@@ -4431,7 +4471,13 @@
             },
             {
               "id": "hs-timetable-corner-first",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_timetable",
+                  "value": false
+                }
+              ],
               "then": [
                 {
                   "type": "showDialogue",
@@ -4441,6 +4487,28 @@
                 {
                   "type": "openPuzzle",
                   "puzzleId": "p-timetable"
+                }
+              ]
+            },
+            {
+              "id": "hs-timetable-corner-need-records",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_timetable",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-night-sequence",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The pinholes need the dispatch, lamp, bell and cabin records beside the timetable. Read those accounts, then return to the board."
                 }
               ]
             }
