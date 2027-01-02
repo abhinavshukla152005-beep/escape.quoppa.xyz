@@ -9,7 +9,7 @@
   "estimatedMinutes": 40,
   "cover": "assets/images/cover.svg",
   "startView": "office",
-  "intro": "You are the relief telegraphist, and you have come up the hill to a station that is pretending nothing happened. The down mail is held below, the district office is waiting for a line that has gone dead, and the man who should be in that chair is not in it.",
+  "intro": "You are the relief telegraphist. You have come up the hill to a station that is pretending nothing happened. The down mail is held below, the district office wants a line that has gone dead, and the man who should be in that chair is not in it.\n\nHow this works: click anything that might tell you something. What you find is kept in your journal. The map moves you between the platform, the sheds and the tower. If a puzzle stops making sense, the Hint button points you at the next step without giving the answer away.\n\nStart with the dispatch book on the desk. The line stops in the middle of a word.",
   "contentNote": "A disappearance at a hill railway station at night. Nothing graphic. A man is feared dead, and one character is shut in a cold water tank and survives. No flashing lights.",
   "audio": {
     "ambience": []
